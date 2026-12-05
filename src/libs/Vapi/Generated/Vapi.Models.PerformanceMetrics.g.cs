@@ -9,6 +9,12 @@ namespace Vapi
     public sealed partial class PerformanceMetrics
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gptLive")]
+        public global::Vapi.GptLiveLatencyMetrics? GptLive { get; set; }
+
+        /// <summary>
         /// These are the individual latencies for each turn, in milliseconds, measured on Vapi's servers without network or playback time.<br/>
         /// A turn is recorded only when the assistant replies to the user. A first message the assistant speaks first is not recorded; with `assistant-waits-for-user` it is recorded, with `endpointingLatency` 0. A component that was not measured on a turn is 0.
         /// </summary>
@@ -87,6 +93,7 @@ namespace Vapi
         /// <summary>
         /// Initializes a new instance of the <see cref="PerformanceMetrics" /> class.
         /// </summary>
+        /// <param name="gptLive"></param>
         /// <param name="turnLatencies">
         /// These are the individual latencies for each turn, in milliseconds, measured on Vapi's servers without network or playback time.<br/>
         /// A turn is recorded only when the assistant replies to the user. A first message the assistant speaks first is not recorded; with `assistant-waits-for-user` it is recorded, with `endpointingLatency` 0. A component that was not measured on a turn is 0.
@@ -128,6 +135,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PerformanceMetrics(
+            global::Vapi.GptLiveLatencyMetrics? gptLive,
             global::System.Collections.Generic.IList<global::Vapi.TurnLatency>? turnLatencies,
             double? modelLatencyAverage,
             double? voiceLatencyAverage,
@@ -140,6 +148,7 @@ namespace Vapi
             double? numAssistantInterrupted,
             bool? turnLatencyUnmeasuredTracked)
         {
+            this.GptLive = gptLive;
             this.TurnLatencies = turnLatencies;
             this.ModelLatencyAverage = modelLatencyAverage;
             this.VoiceLatencyAverage = voiceLatencyAverage;

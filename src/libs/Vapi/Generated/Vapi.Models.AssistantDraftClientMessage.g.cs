@@ -31,6 +31,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        GuardrailEvent,
+        /// <summary>
+        ///
+        /// </summary>
         Hang,
         /// <summary>
         ///
@@ -103,6 +107,7 @@ namespace Vapi
                 AssistantDraftClientMessage.ConversationUpdate => "conversation-update",
                 AssistantDraftClientMessage.FunctionCall => "function-call",
                 AssistantDraftClientMessage.FunctionCallResult => "function-call-result",
+                AssistantDraftClientMessage.GuardrailEvent => "guardrail-event",
                 AssistantDraftClientMessage.Hang => "hang",
                 AssistantDraftClientMessage.LanguageChanged => "language-changed",
                 AssistantDraftClientMessage.Metadata => "metadata",
@@ -132,6 +137,7 @@ namespace Vapi
                 "conversation-update" => AssistantDraftClientMessage.ConversationUpdate,
                 "function-call" => AssistantDraftClientMessage.FunctionCall,
                 "function-call-result" => AssistantDraftClientMessage.FunctionCallResult,
+                "guardrail-event" => AssistantDraftClientMessage.GuardrailEvent,
                 "hang" => AssistantDraftClientMessage.Hang,
                 "language-changed" => AssistantDraftClientMessage.LanguageChanged,
                 "metadata" => AssistantDraftClientMessage.Metadata,

@@ -103,6 +103,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        GoogleVertex,
+        /// <summary>
+        ///
+        /// </summary>
         GoogleCalendarOauth2Authorization,
         /// <summary>
         ///
@@ -281,6 +285,7 @@ namespace Vapi
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.Gladia => "gladia",
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.Gohighlevel => "gohighlevel",
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.Google => "google",
+                CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleVertex => "google-vertex",
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleCalendarOauth2Authorization => "google.calendar.oauth2-authorization",
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleCalendarOauth2Client => "google.calendar.oauth2-client",
                 CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleSheetsOauth2Authorization => "google.sheets.oauth2-authorization",
@@ -350,6 +355,7 @@ namespace Vapi
                 "gladia" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.Gladia,
                 "gohighlevel" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.Gohighlevel,
                 "google" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.Google,
+                "google-vertex" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleVertex,
                 "google.calendar.oauth2-authorization" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleCalendarOauth2Authorization,
                 "google.calendar.oauth2-client" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleCalendarOauth2Client,
                 "google.sheets.oauth2-authorization" => CreateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleSheetsOauth2Authorization,

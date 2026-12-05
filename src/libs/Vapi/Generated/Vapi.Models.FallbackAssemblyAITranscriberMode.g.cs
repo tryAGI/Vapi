@@ -4,7 +4,7 @@
 namespace Vapi
 {
     /// <summary>
-    /// This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+    /// This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.<br/>
     /// @default 'balanced'
     /// </summary>
     public enum FallbackAssemblyAITranscriberMode

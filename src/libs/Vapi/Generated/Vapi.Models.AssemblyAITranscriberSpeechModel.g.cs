@@ -5,12 +5,20 @@ namespace Vapi
 {
     /// <summary>
     /// This is the speech model used for the streaming session.<br/>
-    /// Keyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.<br/>
-    /// universal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.<br/>
+    /// Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.<br/>
+    /// assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.<br/>
     /// @default 'universal-streaming-english'
     /// </summary>
     public enum AssemblyAITranscriberSpeechModel
     {
+        /// <summary>
+        ///
+        /// </summary>
+        AssemblyaiStt37Realtime,
+        /// <summary>
+        ///
+        /// </summary>
+        AssemblyaiStt37RealtimeAgent,
         /// <summary>
         ///
         /// </summary>
@@ -41,6 +49,8 @@ namespace Vapi
         {
             return value switch
             {
+                AssemblyAITranscriberSpeechModel.AssemblyaiStt37Realtime => "assemblyai-stt-3-7-realtime",
+                AssemblyAITranscriberSpeechModel.AssemblyaiStt37RealtimeAgent => "assemblyai-stt-3-7-realtime-agent",
                 AssemblyAITranscriberSpeechModel.Universal35Pro => "universal-3-5-pro",
                 AssemblyAITranscriberSpeechModel.Universal36Pro => "universal-3-6-pro",
                 AssemblyAITranscriberSpeechModel.UniversalStreamingEnglish => "universal-streaming-english",
@@ -55,6 +65,8 @@ namespace Vapi
         {
             return value switch
             {
+                "assemblyai-stt-3-7-realtime" => AssemblyAITranscriberSpeechModel.AssemblyaiStt37Realtime,
+                "assemblyai-stt-3-7-realtime-agent" => AssemblyAITranscriberSpeechModel.AssemblyaiStt37RealtimeAgent,
                 "universal-3-5-pro" => AssemblyAITranscriberSpeechModel.Universal35Pro,
                 "universal-3-6-pro" => AssemblyAITranscriberSpeechModel.Universal36Pro,
                 "universal-streaming-english" => AssemblyAITranscriberSpeechModel.UniversalStreamingEnglish,
