@@ -16,7 +16,7 @@ namespace Vapi
         public global::Vapi.ModelCostType Type { get; set; }
 
         /// <summary>
-        /// Provider-reported billable duration in seconds. Currently supplied for GPT-Live; omitted for token-billed models.
+        /// Billable duration in seconds for minute-billed realtime models (GPT-Live and Phonic); omitted for token-billed models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("seconds")]
         public double? Seconds { get; set; }
@@ -29,13 +29,16 @@ namespace Vapi
 
         /// <summary>
         /// This is the model that was used during the call.<br/>
-        /// This matches one of the following:<br/>
+        /// When the cost is attributed to the configured assistant model, it matches<br/>
+        /// one of the following:<br/>
         /// - `call.assistant.model`,<br/>
         /// - `call.assistantId-&gt;model`,<br/>
         /// - `call.squad[n].assistant.model`,<br/>
         /// - `call.squad[n].assistantId-&gt;model`,<br/>
         /// - `call.squadId-&gt;[n].assistant.model`,<br/>
-        /// - `call.squadId-&gt;[n].assistantId-&gt;model`.
+        /// - `call.squadId-&gt;[n].assistantId-&gt;model`.<br/>
+        /// GPT-Live reports the provider-selected model when available, otherwise the<br/>
+        /// checkpoint requested at session startup. This can differ from the assistant model.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -93,13 +96,16 @@ namespace Vapi
         /// </summary>
         /// <param name="model">
         /// This is the model that was used during the call.<br/>
-        /// This matches one of the following:<br/>
+        /// When the cost is attributed to the configured assistant model, it matches<br/>
+        /// one of the following:<br/>
         /// - `call.assistant.model`,<br/>
         /// - `call.assistantId-&gt;model`,<br/>
         /// - `call.squad[n].assistant.model`,<br/>
         /// - `call.squad[n].assistantId-&gt;model`,<br/>
         /// - `call.squadId-&gt;[n].assistant.model`,<br/>
-        /// - `call.squadId-&gt;[n].assistantId-&gt;model`.
+        /// - `call.squadId-&gt;[n].assistantId-&gt;model`.<br/>
+        /// GPT-Live reports the provider-selected model when available, otherwise the<br/>
+        /// checkpoint requested at session startup. This can differ from the assistant model.
         /// </param>
         /// <param name="promptTokens">
         /// This is the number of prompt tokens used in the call. These should be total prompt tokens used in the call for single assistant calls, while squad calls will have multiple model costs one for each assistant that was used.
@@ -114,7 +120,7 @@ namespace Vapi
         /// This is the type of cost, always 'model' for this class.
         /// </param>
         /// <param name="seconds">
-        /// Provider-reported billable duration in seconds. Currently supplied for GPT-Live; omitted for token-billed models.
+        /// Billable duration in seconds for minute-billed realtime models (GPT-Live and Phonic); omitted for token-billed models.
         /// </param>
         /// <param name="usageComplete">
         /// Whether the reported usage is complete. False means the cost reflects missing or partial usage and may understate provider spend. Omitted when the provider integration does not report completeness.

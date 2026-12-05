@@ -33,6 +33,14 @@ namespace Vapi
         public required global::Vapi.ServerMessageTranscriptType Type { get; set; }
 
         /// <summary>
+        /// Distinct language codes reported by the transcriber for a final caller<br/>
+        /// transcript, in first-reported order. Absent if the transcriber did not<br/>
+        /// report a language. Does not include configured defaults.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("detectedLanguages")]
+        public global::System.Collections.Generic.IList<string>? DetectedLanguages { get; set; }
+
+        /// <summary>
         /// This is the timestamp of the message.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timestamp")]
@@ -182,6 +190,11 @@ namespace Vapi
         /// pre-resolution assistant-request messages, and orgs not on<br/>
         /// assistant versioning.
         /// </param>
+        /// <param name="detectedLanguages">
+        /// Distinct language codes reported by the transcriber for a final caller<br/>
+        /// transcript, in first-reported order. Absent if the transcriber did not<br/>
+        /// report a language. Does not include configured defaults.
+        /// </param>
         /// <param name="timestamp">
         /// This is the timestamp of the message.
         /// </param>
@@ -249,6 +262,7 @@ namespace Vapi
             string transcript,
             global::Vapi.OneOf<global::Vapi.CreateByoPhoneNumberDTO, global::Vapi.CreateTwilioPhoneNumberDTO, global::Vapi.CreateVonagePhoneNumberDTO, global::Vapi.CreateVapiPhoneNumberDTO, global::Vapi.CreateTelnyxPhoneNumberDTO>? phoneNumber,
             string? assistantVersion,
+            global::System.Collections.Generic.IList<string>? detectedLanguages,
             double? timestamp,
             global::Vapi.Artifact? artifact,
             global::Vapi.CreateAssistantDTO? assistant,
@@ -266,6 +280,7 @@ namespace Vapi
             this.PhoneNumber = phoneNumber;
             this.AssistantVersion = assistantVersion;
             this.Type = type;
+            this.DetectedLanguages = detectedLanguages;
             this.Timestamp = timestamp;
             this.Artifact = artifact;
             this.Assistant = assistant;

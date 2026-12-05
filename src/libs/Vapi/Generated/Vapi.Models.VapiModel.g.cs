@@ -44,7 +44,7 @@ namespace Vapi
         public global::Vapi.CreateCustomKnowledgeBaseDTO? KnowledgeBase { get; set; }
 
         /// <summary>
-        /// This is the Vapi model: `sapien` or `sapien-lite`.
+        /// This is the Vapi model: `sapien`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         public string? Model { get; set; }
@@ -120,7 +120,7 @@ namespace Vapi
         /// These are the options for the knowledge base.
         /// </param>
         /// <param name="model">
-        /// This is the Vapi model: `sapien` or `sapien-lite`.
+        /// This is the Vapi model: `sapien`.
         /// </param>
         /// <param name="provider"></param>
         /// <param name="workflowId">

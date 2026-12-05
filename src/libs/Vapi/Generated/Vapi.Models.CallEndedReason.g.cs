@@ -399,6 +399,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        CallInProgressErrorProviderfaultPhonicRealtimeFailed,
+        /// <summary>
+        ///
+        /// </summary>
         CallInProgressErrorProviderfaultPlayht502GatewayError,
         /// <summary>
         ///
@@ -1011,6 +1015,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        CallInProgressErrorVapifaultPhonicNotAvailable,
+        /// <summary>
+        ///
+        /// </summary>
         CallInProgressErrorVapifaultPlayht401Unauthorized,
         /// <summary>
         ///
@@ -1180,6 +1188,10 @@ namespace Vapi
         ///
         /// </summary>
         CallInProgressErrorVapifaultVapiTranscriberFailed,
+        /// <summary>
+        ///
+        /// </summary>
+        CallInProgressErrorVapifaultVapiTranscriberRetiredModel,
         /// <summary>
         ///
         /// </summary>
@@ -2611,6 +2623,7 @@ namespace Vapi
                 CallEndedReason.CallInProgressErrorProviderfaultPerplexityAi500ServerError => "call.in-progress.error-providerfault-perplexity-ai-500-server-error",
                 CallEndedReason.CallInProgressErrorProviderfaultPerplexityAi503ServerOverloadedError => "call.in-progress.error-providerfault-perplexity-ai-503-server-overloaded-error",
                 CallEndedReason.CallInProgressErrorProviderfaultPerplexityAiLlmFailed => "call.in-progress.error-providerfault-perplexity-ai-llm-failed",
+                CallEndedReason.CallInProgressErrorProviderfaultPhonicRealtimeFailed => "call.in-progress.error-providerfault-phonic-realtime-failed",
                 CallEndedReason.CallInProgressErrorProviderfaultPlayht502GatewayError => "call.in-progress.error-providerfault-playht-502-gateway-error",
                 CallEndedReason.CallInProgressErrorProviderfaultPlayht504GatewayError => "call.in-progress.error-providerfault-playht-504-gateway-error",
                 CallEndedReason.CallInProgressErrorProviderfaultRunpod500ServerError => "call.in-progress.error-providerfault-runpod-500-server-error",
@@ -2764,6 +2777,7 @@ namespace Vapi
                 CallEndedReason.CallInProgressErrorVapifaultPerplexityAi401Unauthorized => "call.in-progress.error-vapifault-perplexity-ai-401-unauthorized",
                 CallEndedReason.CallInProgressErrorVapifaultPerplexityAi403ModelAccessDenied => "call.in-progress.error-vapifault-perplexity-ai-403-model-access-denied",
                 CallEndedReason.CallInProgressErrorVapifaultPerplexityAi429ExceededQuota => "call.in-progress.error-vapifault-perplexity-ai-429-exceeded-quota",
+                CallEndedReason.CallInProgressErrorVapifaultPhonicNotAvailable => "call.in-progress.error-vapifault-phonic-not-available",
                 CallEndedReason.CallInProgressErrorVapifaultPlayht401Unauthorized => "call.in-progress.error-vapifault-playht-401-unauthorized",
                 CallEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenApiAccessNotAvailable => "call.in-progress.error-vapifault-playht-403-forbidden-api-access-not-available",
                 CallEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenOutOfCharacters => "call.in-progress.error-vapifault-playht-403-forbidden-out-of-characters",
@@ -2807,6 +2821,7 @@ namespace Vapi
                 CallEndedReason.CallInProgressErrorVapifaultVapi429ExceededQuota => "call.in-progress.error-vapifault-vapi-429-exceeded-quota",
                 CallEndedReason.CallInProgressErrorVapifaultVapiLlmFailed => "call.in-progress.error-vapifault-vapi-llm-failed",
                 CallEndedReason.CallInProgressErrorVapifaultVapiTranscriberFailed => "call.in-progress.error-vapifault-vapi-transcriber-failed",
+                CallEndedReason.CallInProgressErrorVapifaultVapiTranscriberRetiredModel => "call.in-progress.error-vapifault-vapi-transcriber-retired-model",
                 CallEndedReason.CallInProgressErrorVapifaultVapiVoiceFailed => "call.in-progress.error-vapifault-vapi-voice-failed",
                 CallEndedReason.CallInProgressErrorVapifaultWellsaidVoiceFailed => "call.in-progress.error-vapifault-wellsaid-voice-failed",
                 CallEndedReason.CallInProgressErrorVapifaultWorkerDied => "call.in-progress.error-vapifault-worker-died",
@@ -3244,6 +3259,7 @@ namespace Vapi
                 "call.in-progress.error-providerfault-perplexity-ai-500-server-error" => CallEndedReason.CallInProgressErrorProviderfaultPerplexityAi500ServerError,
                 "call.in-progress.error-providerfault-perplexity-ai-503-server-overloaded-error" => CallEndedReason.CallInProgressErrorProviderfaultPerplexityAi503ServerOverloadedError,
                 "call.in-progress.error-providerfault-perplexity-ai-llm-failed" => CallEndedReason.CallInProgressErrorProviderfaultPerplexityAiLlmFailed,
+                "call.in-progress.error-providerfault-phonic-realtime-failed" => CallEndedReason.CallInProgressErrorProviderfaultPhonicRealtimeFailed,
                 "call.in-progress.error-providerfault-playht-502-gateway-error" => CallEndedReason.CallInProgressErrorProviderfaultPlayht502GatewayError,
                 "call.in-progress.error-providerfault-playht-504-gateway-error" => CallEndedReason.CallInProgressErrorProviderfaultPlayht504GatewayError,
                 "call.in-progress.error-providerfault-runpod-500-server-error" => CallEndedReason.CallInProgressErrorProviderfaultRunpod500ServerError,
@@ -3397,6 +3413,7 @@ namespace Vapi
                 "call.in-progress.error-vapifault-perplexity-ai-401-unauthorized" => CallEndedReason.CallInProgressErrorVapifaultPerplexityAi401Unauthorized,
                 "call.in-progress.error-vapifault-perplexity-ai-403-model-access-denied" => CallEndedReason.CallInProgressErrorVapifaultPerplexityAi403ModelAccessDenied,
                 "call.in-progress.error-vapifault-perplexity-ai-429-exceeded-quota" => CallEndedReason.CallInProgressErrorVapifaultPerplexityAi429ExceededQuota,
+                "call.in-progress.error-vapifault-phonic-not-available" => CallEndedReason.CallInProgressErrorVapifaultPhonicNotAvailable,
                 "call.in-progress.error-vapifault-playht-401-unauthorized" => CallEndedReason.CallInProgressErrorVapifaultPlayht401Unauthorized,
                 "call.in-progress.error-vapifault-playht-403-forbidden-api-access-not-available" => CallEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenApiAccessNotAvailable,
                 "call.in-progress.error-vapifault-playht-403-forbidden-out-of-characters" => CallEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenOutOfCharacters,
@@ -3440,6 +3457,7 @@ namespace Vapi
                 "call.in-progress.error-vapifault-vapi-429-exceeded-quota" => CallEndedReason.CallInProgressErrorVapifaultVapi429ExceededQuota,
                 "call.in-progress.error-vapifault-vapi-llm-failed" => CallEndedReason.CallInProgressErrorVapifaultVapiLlmFailed,
                 "call.in-progress.error-vapifault-vapi-transcriber-failed" => CallEndedReason.CallInProgressErrorVapifaultVapiTranscriberFailed,
+                "call.in-progress.error-vapifault-vapi-transcriber-retired-model" => CallEndedReason.CallInProgressErrorVapifaultVapiTranscriberRetiredModel,
                 "call.in-progress.error-vapifault-vapi-voice-failed" => CallEndedReason.CallInProgressErrorVapifaultVapiVoiceFailed,
                 "call.in-progress.error-vapifault-wellsaid-voice-failed" => CallEndedReason.CallInProgressErrorVapifaultWellsaidVoiceFailed,
                 "call.in-progress.error-vapifault-worker-died" => CallEndedReason.CallInProgressErrorVapifaultWorkerDied,

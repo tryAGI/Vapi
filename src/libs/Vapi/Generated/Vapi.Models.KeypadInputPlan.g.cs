@@ -51,6 +51,7 @@ namespace Vapi
         /// Usage:<br/>
         /// - Use `true` to have the assistant respond to the entry.<br/>
         /// - Use `false` to add the entry to the conversation history silently. The model reads it on its next turn, for example to pass an ID to a tool. OpenAI Realtime and Gemini speech-to-speech models never receive keypad entries.<br/>
+        /// With `false`, the entry is tagged with `metadata.keypadEntry` and stays separate from speech in the transcript and in OpenAI-format message history. Anthropic, Google, Mistral, and Perplexity use a newline between the entry and adjacent speech when they share a turn.<br/>
         /// In a squad, this follows the active assistant when the entry completes. A half-typed entry carries over and completes under the new assistant's setting. `enabled`, `timeoutSeconds` and `delimiters` come from the first assistant for the whole call.<br/>
         /// @default true
         /// </summary>
@@ -96,6 +97,7 @@ namespace Vapi
         /// Usage:<br/>
         /// - Use `true` to have the assistant respond to the entry.<br/>
         /// - Use `false` to add the entry to the conversation history silently. The model reads it on its next turn, for example to pass an ID to a tool. OpenAI Realtime and Gemini speech-to-speech models never receive keypad entries.<br/>
+        /// With `false`, the entry is tagged with `metadata.keypadEntry` and stays separate from speech in the transcript and in OpenAI-format message history. Anthropic, Google, Mistral, and Perplexity use a newline between the entry and adjacent speech when they share a turn.<br/>
         /// In a squad, this follows the active assistant when the entry completes. A half-typed entry carries over and completes under the new assistant's setting. `enabled`, `timeoutSeconds` and `delimiters` come from the first assistant for the whole call.<br/>
         /// @default true
         /// </param>
