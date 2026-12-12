@@ -72,6 +72,10 @@ namespace Vapi
         ///
         /// </summary>
         ClaudeSonnet5,
+        /// <summary>
+        ///
+        /// </summary>
+        ClaudeSonnet55,
     }
 
     /// <summary>
@@ -102,6 +106,7 @@ namespace Vapi
                 AnthropicModelModel.ClaudeSonnet4520250929 => "claude-sonnet-4-5-20250929",
                 AnthropicModelModel.ClaudeSonnet46 => "claude-sonnet-4-6",
                 AnthropicModelModel.ClaudeSonnet5 => "claude-sonnet-5",
+                AnthropicModelModel.ClaudeSonnet55 => "claude-sonnet-5-5",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -128,6 +133,7 @@ namespace Vapi
                 "claude-sonnet-4-5-20250929" => AnthropicModelModel.ClaudeSonnet4520250929,
                 "claude-sonnet-4-6" => AnthropicModelModel.ClaudeSonnet46,
                 "claude-sonnet-5" => AnthropicModelModel.ClaudeSonnet5,
+                "claude-sonnet-5-5" => AnthropicModelModel.ClaudeSonnet55,
                 _ => null,
             };
         }

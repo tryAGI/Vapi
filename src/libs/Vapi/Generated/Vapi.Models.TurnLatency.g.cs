@@ -9,6 +9,12 @@ namespace Vapi
     public sealed partial class TurnLatency
     {
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gptLive")]
+        public global::Vapi.GptLiveTurnLatency? GptLive { get; set; }
+
+        /// <summary>
         /// These are the latency components that were not measured on this turn. A listed component's latency field is not a real measurement: it usually reads 0, which here means "not measured", not 0ms, but a `transcriber` value measured from a speech start keeps its nonzero value. Drop listed components when aggregating. Omitted when every component was measured.<br/>
         /// - `transcriber`: no VAD speech marker for the turn, the sample was dropped as stale, the VAD missed this utterance (its newest marker was already used by an earlier turn), the transcript's time predates this utterance, or the VAD had still not flagged the end of speech when the reply started, including when the user kept talking after a tentative stop (the value is then measured from a speech start, or from the stop the user talked through).<br/>
         /// - `endpointing`: no user transcript was committed this turn (for example the first message, or a tool-result turn), or the transcript's time predates this utterance (carried over from an earlier one).<br/>
@@ -62,6 +68,7 @@ namespace Vapi
         /// <summary>
         /// Initializes a new instance of the <see cref="TurnLatency" /> class.
         /// </summary>
+        /// <param name="gptLive"></param>
         /// <param name="unmeasured">
         /// These are the latency components that were not measured on this turn. A listed component's latency field is not a real measurement: it usually reads 0, which here means "not measured", not 0ms, but a `transcriber` value measured from a speech start keeps its nonzero value. Drop listed components when aggregating. Omitted when every component was measured.<br/>
         /// - `transcriber`: no VAD speech marker for the turn, the sample was dropped as stale, the VAD missed this utterance (its newest marker was already used by an earlier turn), the transcript's time predates this utterance, or the VAD had still not flagged the end of speech when the reply started, including when the user kept talking after a tentative stop (the value is then measured from a speech start, or from the stop the user talked through).<br/>
@@ -93,6 +100,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public TurnLatency(
+            global::Vapi.GptLiveTurnLatency? gptLive,
             global::System.Collections.Generic.IList<global::Vapi.TurnLatencyUnmeasuredItem>? unmeasured,
             double? modelLatency,
             double? voiceLatency,
@@ -100,6 +108,7 @@ namespace Vapi
             double? endpointingLatency,
             double? turnLatency1)
         {
+            this.GptLive = gptLive;
             this.Unmeasured = unmeasured;
             this.ModelLatency = modelLatency;
             this.VoiceLatency = voiceLatency;

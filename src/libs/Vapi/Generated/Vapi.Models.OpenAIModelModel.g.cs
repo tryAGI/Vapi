@@ -627,6 +627,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        GptLive11,
+        /// <summary>
+        ///
+        /// </summary>
         GptRealtime2,
         /// <summary>
         ///
@@ -823,6 +827,7 @@ namespace Vapi
                 OpenAIModelModel.Gpt6Luna_australiaeast => "gpt-6-luna:australiaeast",
                 OpenAIModelModel.Gpt61Terra => "gpt-6.1-terra",
                 OpenAIModelModel.GptLive1 => "gpt-live-1",
+                OpenAIModelModel.GptLive11 => "gpt-live-1.1",
                 OpenAIModelModel.GptRealtime2 => "gpt-realtime-2",
                 OpenAIModelModel.GptRealtime20250828 => "gpt-realtime-2025-08-28",
                 OpenAIModelModel.GptRealtimeMini20251215 => "gpt-realtime-mini-2025-12-15",
@@ -994,6 +999,7 @@ namespace Vapi
                 "gpt-6-luna:australiaeast" => OpenAIModelModel.Gpt6Luna_australiaeast,
                 "gpt-6.1-terra" => OpenAIModelModel.Gpt61Terra,
                 "gpt-live-1" => OpenAIModelModel.GptLive1,
+                "gpt-live-1.1" => OpenAIModelModel.GptLive11,
                 "gpt-realtime-2" => OpenAIModelModel.GptRealtime2,
                 "gpt-realtime-2025-08-28" => OpenAIModelModel.GptRealtime20250828,
                 "gpt-realtime-mini-2025-12-15" => OpenAIModelModel.GptRealtimeMini20251215,

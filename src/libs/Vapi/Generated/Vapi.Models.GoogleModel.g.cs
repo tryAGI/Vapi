@@ -52,18 +52,18 @@ namespace Vapi
         public required global::Vapi.GoogleModelModel Model { get; set; }
 
         /// <summary>
+        /// This is the session configuration for the Gemini Flash 2.0 Multimodal Live API.<br/>
+        /// Only applicable to Gemini Live models.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("realtimeConfig")]
+        public global::Vapi.GoogleRealtimeConfig? RealtimeConfig { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("provider")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.GoogleModelProviderJsonConverter))]
         public global::Vapi.GoogleModelProvider Provider { get; set; }
-
-        /// <summary>
-        /// This is the session configuration for the Gemini Flash 2.0 Multimodal Live API.<br/>
-        /// Only applicable if the model `gemini-2.0-flash-realtime-exp` is selected.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("realtimeConfig")]
-        public global::Vapi.GoogleRealtimeConfig? RealtimeConfig { get; set; }
 
         /// <summary>
         /// This is the temperature that will be used for calls. Default is 0.5.
@@ -72,7 +72,11 @@ namespace Vapi
         public double? Temperature { get; set; }
 
         /// <summary>
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("maxTokens")]
         public double? MaxTokens { get; set; }
@@ -125,16 +129,20 @@ namespace Vapi
         /// <param name="knowledgeBase">
         /// These are the options for the knowledge base.
         /// </param>
-        /// <param name="provider"></param>
         /// <param name="realtimeConfig">
         /// This is the session configuration for the Gemini Flash 2.0 Multimodal Live API.<br/>
-        /// Only applicable if the model `gemini-2.0-flash-realtime-exp` is selected.
+        /// Only applicable to Gemini Live models.
         /// </param>
+        /// <param name="provider"></param>
         /// <param name="temperature">
         /// This is the temperature that will be used for calls. Default is 0.5.
         /// </param>
         /// <param name="maxTokens">
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </param>
         /// <param name="emotionRecognitionEnabled">
         /// This determines whether we detect user's emotion while they speak and send it as an additional info to model.<br/>
@@ -156,8 +164,8 @@ namespace Vapi
             global::System.Collections.Generic.IList<string>? toolIds,
             global::System.Collections.Generic.IList<global::Vapi.ToolRef>? toolRefs,
             global::Vapi.CreateCustomKnowledgeBaseDTO? knowledgeBase,
-            global::Vapi.GoogleModelProvider provider,
             global::Vapi.GoogleRealtimeConfig? realtimeConfig,
+            global::Vapi.GoogleModelProvider provider,
             double? temperature,
             double? maxTokens,
             bool? emotionRecognitionEnabled,
@@ -169,8 +177,8 @@ namespace Vapi
             this.ToolRefs = toolRefs;
             this.KnowledgeBase = knowledgeBase;
             this.Model = model;
-            this.Provider = provider;
             this.RealtimeConfig = realtimeConfig;
+            this.Provider = provider;
             this.Temperature = temperature;
             this.MaxTokens = maxTokens;
             this.EmotionRecognitionEnabled = emotionRecognitionEnabled;

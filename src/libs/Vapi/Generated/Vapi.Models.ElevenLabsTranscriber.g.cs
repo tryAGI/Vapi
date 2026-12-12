@@ -23,6 +23,18 @@ namespace Vapi
         public global::Vapi.ElevenLabsTranscriberModel? Model { get; set; }
 
         /// <summary>
+        /// How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.<br/>
+        /// turn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).<br/>
+        /// VAD parameters still apply as a silence fallback with turn_prediction.<br/>
+        /// An explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.<br/>
+        /// When native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.<br/>
+        /// Member/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("commitStrategy")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.ElevenLabsTranscriberCommitStrategyJsonConverter))]
+        public global::Vapi.ElevenLabsTranscriberCommitStrategy? CommitStrategy { get; set; }
+
+        /// <summary>
         /// Language for transcription. `multi` enables automatic code-switching on scribe_v3_live.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("language")]
@@ -94,6 +106,14 @@ namespace Vapi
         /// <param name="model">
         /// This is the model that will be used for the transcription.
         /// </param>
+        /// <param name="commitStrategy">
+        /// How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.<br/>
+        /// turn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).<br/>
+        /// VAD parameters still apply as a silence fallback with turn_prediction.<br/>
+        /// An explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.<br/>
+        /// When native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.<br/>
+        /// Member/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.
+        /// </param>
         /// <param name="language">
         /// Language for transcription. `multi` enables automatic code-switching on scribe_v3_live.
         /// </param>
@@ -128,6 +148,7 @@ namespace Vapi
         public ElevenLabsTranscriber(
             global::Vapi.ElevenLabsTranscriberProvider provider,
             global::Vapi.ElevenLabsTranscriberModel? model,
+            global::Vapi.ElevenLabsTranscriberCommitStrategy? commitStrategy,
             global::Vapi.ElevenLabsTranscriberLanguage? language,
             global::System.Collections.Generic.IList<global::Vapi.ElevenLabsTranscriberLanguage2>? languages,
             global::System.Collections.Generic.IList<string>? keyterms,
@@ -139,6 +160,7 @@ namespace Vapi
         {
             this.Provider = provider;
             this.Model = model;
+            this.CommitStrategy = commitStrategy;
             this.Language = language;
             this.Languages = languages;
             this.Keyterms = keyterms;

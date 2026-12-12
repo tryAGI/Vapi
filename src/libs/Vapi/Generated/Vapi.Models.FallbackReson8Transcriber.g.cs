@@ -47,7 +47,7 @@ namespace Vapi
         public double? EagerTurnProbability { get; set; }
 
         /// <summary>
-        /// Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.
+        /// Threshold (0-1) at which Reson8 confirms the end of a turn. Defaults to 0.75.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("finalTurnProbability")]
         public double? FinalTurnProbability { get; set; }
@@ -85,7 +85,7 @@ namespace Vapi
         /// Threshold (0-1) at which Reson8 emits an eager turn-end candidate. Provider default 0.3.
         /// </param>
         /// <param name="finalTurnProbability">
-        /// Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.
+        /// Threshold (0-1) at which Reson8 confirms the end of a turn. Defaults to 0.75.
         /// </param>
         /// <param name="fillerMode">
         /// How Reson8 renders filler words in transcripts. Provider default `natural`.

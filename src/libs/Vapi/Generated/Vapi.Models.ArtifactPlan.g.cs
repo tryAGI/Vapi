@@ -54,6 +54,15 @@ namespace Vapi
         public bool? VideoRecordingEnabled { get; set; }
 
         /// <summary>
+        /// Resolution of web call video recordings. Defaults to `720p`.<br/>
+        /// Older web SDKs still use `720p` when retrying from the client.<br/>
+        /// Default Value: 720p
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("videoRecordingResolution")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.ArtifactPlanVideoRecordingResolutionJsonConverter))]
+        public global::Vapi.ArtifactPlanVideoRecordingResolution? VideoRecordingResolution { get; set; }
+
+        /// <summary>
         /// This determines whether the artifact contains the full message history, even after handoff context engineering. Defaults to false.<br/>
         /// Example: false
         /// </summary>
@@ -216,6 +225,11 @@ namespace Vapi
         /// @default false<br/>
         /// Example: false
         /// </param>
+        /// <param name="videoRecordingResolution">
+        /// Resolution of web call video recordings. Defaults to `720p`.<br/>
+        /// Older web SDKs still use `720p` when retrying from the client.<br/>
+        /// Default Value: 720p
+        /// </param>
         /// <param name="fullMessageHistoryEnabled">
         /// This determines whether the artifact contains the full message history, even after handoff context engineering. Defaults to false.<br/>
         /// Example: false
@@ -304,6 +318,7 @@ namespace Vapi
             global::Vapi.ArtifactPlanRecordingFormat? recordingFormat,
             bool? recordingUseCustomStorageEnabled,
             bool? videoRecordingEnabled,
+            global::Vapi.ArtifactPlanVideoRecordingResolution? videoRecordingResolution,
             bool? fullMessageHistoryEnabled,
             bool? pcapEnabled,
             string? pcapS3PathPrefix,
@@ -322,6 +337,7 @@ namespace Vapi
             this.RecordingFormat = recordingFormat;
             this.RecordingUseCustomStorageEnabled = recordingUseCustomStorageEnabled;
             this.VideoRecordingEnabled = videoRecordingEnabled;
+            this.VideoRecordingResolution = videoRecordingResolution;
             this.FullMessageHistoryEnabled = fullMessageHistoryEnabled;
             this.PcapEnabled = pcapEnabled;
             this.PcapS3PathPrefix = pcapS3PathPrefix;

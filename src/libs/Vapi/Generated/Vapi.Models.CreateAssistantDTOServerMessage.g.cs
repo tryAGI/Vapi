@@ -75,6 +75,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        ProviderFailed,
+        /// <summary>
+        ///
+        /// </summary>
         SessionCreated,
         /// <summary>
         ///
@@ -150,6 +154,7 @@ namespace Vapi
                 CreateAssistantDTOServerMessage.LanguageChanged => "language-changed",
                 CreateAssistantDTOServerMessage.ModelOutput => "model-output",
                 CreateAssistantDTOServerMessage.PhoneCallControl => "phone-call-control",
+                CreateAssistantDTOServerMessage.ProviderFailed => "provider.failed",
                 CreateAssistantDTOServerMessage.SessionCreated => "session.created",
                 CreateAssistantDTOServerMessage.SessionDeleted => "session.deleted",
                 CreateAssistantDTOServerMessage.SessionUpdated => "session.updated",
@@ -188,6 +193,7 @@ namespace Vapi
                 "language-changed" => CreateAssistantDTOServerMessage.LanguageChanged,
                 "model-output" => CreateAssistantDTOServerMessage.ModelOutput,
                 "phone-call-control" => CreateAssistantDTOServerMessage.PhoneCallControl,
+                "provider.failed" => CreateAssistantDTOServerMessage.ProviderFailed,
                 "session.created" => CreateAssistantDTOServerMessage.SessionCreated,
                 "session.deleted" => CreateAssistantDTOServerMessage.SessionDeleted,
                 "session.updated" => CreateAssistantDTOServerMessage.SessionUpdated,
