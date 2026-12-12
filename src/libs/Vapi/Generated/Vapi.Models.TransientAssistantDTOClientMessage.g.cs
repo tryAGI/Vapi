@@ -31,6 +31,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        GuardrailEvent,
+        /// <summary>
+        ///
+        /// </summary>
         Hang,
         /// <summary>
         ///
@@ -103,6 +107,7 @@ namespace Vapi
                 TransientAssistantDTOClientMessage.ConversationUpdate => "conversation-update",
                 TransientAssistantDTOClientMessage.FunctionCall => "function-call",
                 TransientAssistantDTOClientMessage.FunctionCallResult => "function-call-result",
+                TransientAssistantDTOClientMessage.GuardrailEvent => "guardrail-event",
                 TransientAssistantDTOClientMessage.Hang => "hang",
                 TransientAssistantDTOClientMessage.LanguageChanged => "language-changed",
                 TransientAssistantDTOClientMessage.Metadata => "metadata",
@@ -132,6 +137,7 @@ namespace Vapi
                 "conversation-update" => TransientAssistantDTOClientMessage.ConversationUpdate,
                 "function-call" => TransientAssistantDTOClientMessage.FunctionCall,
                 "function-call-result" => TransientAssistantDTOClientMessage.FunctionCallResult,
+                "guardrail-event" => TransientAssistantDTOClientMessage.GuardrailEvent,
                 "hang" => TransientAssistantDTOClientMessage.Hang,
                 "language-changed" => TransientAssistantDTOClientMessage.LanguageChanged,
                 "metadata" => TransientAssistantDTOClientMessage.Metadata,

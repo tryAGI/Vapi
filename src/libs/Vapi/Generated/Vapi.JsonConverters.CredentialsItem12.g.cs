@@ -147,6 +147,13 @@ namespace Vapi.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vapi.CreateGoHighLevelCredentialDTO)}");
                 gohighlevel = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Vapi.CreateGoogleVertexCredentialDTO? googleVertex = default;
+            if (discriminator?.Provider == global::Vapi.UpdateAssistantDraftDTOCredentialDiscriminatorProvider.GoogleVertex)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vapi.CreateGoogleVertexCredentialDTO), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vapi.CreateGoogleVertexCredentialDTO> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vapi.CreateGoogleVertexCredentialDTO)}");
+                googleVertex = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::Vapi.CreateGoogleCredentialDTO? google = default;
             if (discriminator?.Provider == global::Vapi.UpdateAssistantDraftDTOCredentialDiscriminatorProvider.Google)
             {
@@ -466,6 +473,8 @@ namespace Vapi.JsonConverters
 
                 gohighlevel,
 
+                googleVertex,
+
                 google,
 
                 groq,
@@ -666,6 +675,12 @@ namespace Vapi.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vapi.CreateGoHighLevelCredentialDTO), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vapi.CreateGoHighLevelCredentialDTO?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vapi.CreateGoHighLevelCredentialDTO).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGohighlevel(), typeInfo);
+            }
+            else if (value.IsGoogleVertex)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vapi.CreateGoogleVertexCredentialDTO), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vapi.CreateGoogleVertexCredentialDTO?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vapi.CreateGoogleVertexCredentialDTO).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGoogleVertex(), typeInfo);
             }
             else if (value.IsGoogle)
             {

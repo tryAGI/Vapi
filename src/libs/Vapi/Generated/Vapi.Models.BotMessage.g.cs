@@ -23,6 +23,12 @@ namespace Vapi
         public required string Message { get; set; }
 
         /// <summary>
+        /// The assistant was interrupted. Some of this text may not have been played.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("interrupted")]
+        public bool? Interrupted { get; set; }
+
+        /// <summary>
         /// The timestamp when the message was sent.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("time")]
@@ -94,6 +100,9 @@ namespace Vapi
         /// <param name="secondsFromStart">
         /// The number of seconds from the start of the conversation.
         /// </param>
+        /// <param name="interrupted">
+        /// The assistant was interrupted. Some of this text may not have been played.
+        /// </param>
         /// <param name="source">
         /// The source of the message.
         /// </param>
@@ -118,6 +127,7 @@ namespace Vapi
             double time,
             double endTime,
             double secondsFromStart,
+            bool? interrupted,
             string? source,
             double? duration,
             string? assistantName,
@@ -125,6 +135,7 @@ namespace Vapi
         {
             this.Role = role ?? throw new global::System.ArgumentNullException(nameof(role));
             this.Message = message ?? throw new global::System.ArgumentNullException(nameof(message));
+            this.Interrupted = interrupted;
             this.Time = time;
             this.EndTime = endTime;
             this.SecondsFromStart = secondsFromStart;

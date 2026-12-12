@@ -32,9 +32,9 @@ namespace Vapi
         public required string VoiceId { get; set; }
 
         /// <summary>
-        /// This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.<br/>
-        /// speech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
-        /// speech-02-turbo is designed for real-time applications with low latency.<br/>
+        /// This is the model that will be used.<br/>
+        /// The -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
+        /// The -turbo models are designed for real-time applications with low latency.<br/>
         /// @default "speech-02-turbo"<br/>
         /// Default Value: speech-02-turbo<br/>
         /// Example: speech-02-turbo
@@ -143,9 +143,9 @@ namespace Vapi
         /// This is the voice provider that will be used.
         /// </param>
         /// <param name="model">
-        /// This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.<br/>
-        /// speech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
-        /// speech-02-turbo is designed for real-time applications with low latency.<br/>
+        /// This is the model that will be used.<br/>
+        /// The -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
+        /// The -turbo models are designed for real-time applications with low latency.<br/>
         /// @default "speech-02-turbo"<br/>
         /// Default Value: speech-02-turbo<br/>
         /// Example: speech-02-turbo

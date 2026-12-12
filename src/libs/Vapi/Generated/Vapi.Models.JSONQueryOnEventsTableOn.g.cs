@@ -104,6 +104,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        AssistantSkillLoaded,
+        /// <summary>
+        ///
+        /// </summary>
         AssistantToolAsyncCallbackReceived,
         /// <summary>
         ///
@@ -458,6 +462,7 @@ namespace Vapi
                 JSONQueryOnEventsTableOn.AssistantModelResponseSucceeded => "assistant.model.responseSucceeded",
                 JSONQueryOnEventsTableOn.AssistantModelTokenReceived => "assistant.model.tokenReceived",
                 JSONQueryOnEventsTableOn.AssistantModelToolCallsReceived => "assistant.model.toolCallsReceived",
+                JSONQueryOnEventsTableOn.AssistantSkillLoaded => "assistant.skill.loaded",
                 JSONQueryOnEventsTableOn.AssistantToolAsyncCallbackReceived => "assistant.tool.asyncCallbackReceived",
                 JSONQueryOnEventsTableOn.AssistantToolCompleted => "assistant.tool.completed",
                 JSONQueryOnEventsTableOn.AssistantToolDelayedMessageSent => "assistant.tool.delayedMessageSent",
@@ -571,6 +576,7 @@ namespace Vapi
                 "assistant.model.responseSucceeded" => JSONQueryOnEventsTableOn.AssistantModelResponseSucceeded,
                 "assistant.model.tokenReceived" => JSONQueryOnEventsTableOn.AssistantModelTokenReceived,
                 "assistant.model.toolCallsReceived" => JSONQueryOnEventsTableOn.AssistantModelToolCallsReceived,
+                "assistant.skill.loaded" => JSONQueryOnEventsTableOn.AssistantSkillLoaded,
                 "assistant.tool.asyncCallbackReceived" => JSONQueryOnEventsTableOn.AssistantToolAsyncCallbackReceived,
                 "assistant.tool.completed" => JSONQueryOnEventsTableOn.AssistantToolCompleted,
                 "assistant.tool.delayedMessageSent" => JSONQueryOnEventsTableOn.AssistantToolDelayedMessageSent,

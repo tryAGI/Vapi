@@ -33,6 +33,14 @@ namespace Vapi
         public required global::Vapi.ServerMessageTranscriptType Type { get; set; }
 
         /// <summary>
+        /// Distinct language codes reported by the transcriber for a final caller<br/>
+        /// transcript, in first-reported order. Absent if the transcriber did not<br/>
+        /// report a language. Does not include configured defaults.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("detectedLanguages")]
+        public global::System.Collections.Generic.IList<string>? DetectedLanguages { get; set; }
+
+        /// <summary>
         /// This is the timestamp of the message.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timestamp")]
@@ -91,6 +99,12 @@ namespace Vapi
         [global::System.Text.Json.Serialization.JsonPropertyName("transcript")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Transcript { get; set; }
+
+        /// <summary>
+        /// The assistant was interrupted. Some of this text may not have been played.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("interrupted")]
+        public bool? Interrupted { get; set; }
 
         /// <summary>
         /// The ID of the assistant that produced this transcript. Present on<br/>
@@ -182,6 +196,11 @@ namespace Vapi
         /// pre-resolution assistant-request messages, and orgs not on<br/>
         /// assistant versioning.
         /// </param>
+        /// <param name="detectedLanguages">
+        /// Distinct language codes reported by the transcriber for a final caller<br/>
+        /// transcript, in first-reported order. Absent if the transcriber did not<br/>
+        /// report a language. Does not include configured defaults.
+        /// </param>
         /// <param name="timestamp">
         /// This is the timestamp of the message.
         /// </param>
@@ -200,6 +219,9 @@ namespace Vapi
         /// </param>
         /// <param name="chat">
         /// This is the chat object.
+        /// </param>
+        /// <param name="interrupted">
+        /// The assistant was interrupted. Some of this text may not have been played.
         /// </param>
         /// <param name="assistantId">
         /// The ID of the assistant that produced this transcript. Present on<br/>
@@ -249,12 +271,14 @@ namespace Vapi
             string transcript,
             global::Vapi.OneOf<global::Vapi.CreateByoPhoneNumberDTO, global::Vapi.CreateTwilioPhoneNumberDTO, global::Vapi.CreateVonagePhoneNumberDTO, global::Vapi.CreateVapiPhoneNumberDTO, global::Vapi.CreateTelnyxPhoneNumberDTO>? phoneNumber,
             string? assistantVersion,
+            global::System.Collections.Generic.IList<string>? detectedLanguages,
             double? timestamp,
             global::Vapi.Artifact? artifact,
             global::Vapi.CreateAssistantDTO? assistant,
             global::Vapi.CreateCustomerDTO? customer,
             global::Vapi.Call? call,
             global::Vapi.Chat? chat,
+            bool? interrupted,
             string? assistantId,
             string? assistantName,
             bool? isFiltered,
@@ -266,6 +290,7 @@ namespace Vapi
             this.PhoneNumber = phoneNumber;
             this.AssistantVersion = assistantVersion;
             this.Type = type;
+            this.DetectedLanguages = detectedLanguages;
             this.Timestamp = timestamp;
             this.Artifact = artifact;
             this.Assistant = assistant;
@@ -275,6 +300,7 @@ namespace Vapi
             this.Role = role;
             this.TranscriptType = transcriptType;
             this.Transcript = transcript ?? throw new global::System.ArgumentNullException(nameof(transcript));
+            this.Interrupted = interrupted;
             this.AssistantId = assistantId;
             this.AssistantName = assistantName;
             this.IsFiltered = isFiltered;
