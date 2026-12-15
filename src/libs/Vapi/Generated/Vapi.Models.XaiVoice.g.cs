@@ -30,9 +30,9 @@ namespace Vapi
         /// </summary>
         /// <example>eve</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.XaiVoiceVoiceIdJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.XaiVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.XaiVoiceVoiceId VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.XaiVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// BCP-47 language code for xAI TTS synthesis.<br/>
@@ -100,7 +100,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public XaiVoice(
-            global::Vapi.XaiVoiceVoiceId voiceId,
+            global::Vapi.AnyOf<global::Vapi.XaiVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.XaiVoiceProvider provider,
             global::Vapi.XaiVoiceLanguage? language,

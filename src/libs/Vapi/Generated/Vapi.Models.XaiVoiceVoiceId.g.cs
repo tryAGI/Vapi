@@ -4,29 +4,28 @@
 namespace Vapi
 {
     /// <summary>
-    /// Built-in voices: eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.<br/>
-    /// Example: eve
+    ///
     /// </summary>
     public enum XaiVoiceVoiceId
     {
         /// <summary>
-        /// eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.
+        ///
         /// </summary>
         Ara,
         /// <summary>
-        /// eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.
+        ///
         /// </summary>
         Eve,
         /// <summary>
-        /// eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.
+        ///
         /// </summary>
         Leo,
         /// <summary>
-        /// eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.
+        ///
         /// </summary>
         Rex,
         /// <summary>
-        /// eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.
+        ///
         /// </summary>
         Sal,
     }

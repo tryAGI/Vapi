@@ -399,11 +399,19 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        CallInProgressErrorProviderfaultPhonicRealtimeFailed,
+        /// <summary>
+        ///
+        /// </summary>
         CallInProgressErrorProviderfaultPlayht502GatewayError,
         /// <summary>
         ///
         /// </summary>
         CallInProgressErrorProviderfaultPlayht504GatewayError,
+        /// <summary>
+        ///
+        /// </summary>
+        CallInProgressErrorProviderfaultRimeAiLlmFailed,
         /// <summary>
         ///
         /// </summary>
@@ -564,6 +572,10 @@ namespace Vapi
         ///
         /// </summary>
         CallInProgressErrorVapifaultAssemblyAiTranscriberFailed,
+        /// <summary>
+        ///
+        /// </summary>
+        CallInProgressErrorVapifaultAssemblyAiVoiceFailed,
         /// <summary>
         ///
         /// </summary>
@@ -1011,6 +1023,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        CallInProgressErrorVapifaultPhonicNotAvailable,
+        /// <summary>
+        ///
+        /// </summary>
         CallInProgressErrorVapifaultPlayht401Unauthorized,
         /// <summary>
         ///
@@ -1180,6 +1196,10 @@ namespace Vapi
         ///
         /// </summary>
         CallInProgressErrorVapifaultVapiTranscriberFailed,
+        /// <summary>
+        ///
+        /// </summary>
+        CallInProgressErrorVapifaultVapiTranscriberRetiredModel,
         /// <summary>
         ///
         /// </summary>
@@ -1544,6 +1564,10 @@ namespace Vapi
         ///
         /// </summary>
         PipelineErrorAssemblyAiTranscriberFailed,
+        /// <summary>
+        ///
+        /// </summary>
+        PipelineErrorAssemblyAiVoiceFailed,
         /// <summary>
         ///
         /// </summary>
@@ -2263,6 +2287,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        PipelineErrorRimeAiLlmFailed,
+        /// <summary>
+        ///
+        /// </summary>
         PipelineErrorRimeAiVoiceFailed,
         /// <summary>
         ///
@@ -2611,8 +2639,10 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAi500ServerError => "call.in-progress.error-providerfault-perplexity-ai-500-server-error",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAi503ServerOverloadedError => "call.in-progress.error-providerfault-perplexity-ai-503-server-overloaded-error",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAiLlmFailed => "call.in-progress.error-providerfault-perplexity-ai-llm-failed",
+                ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPhonicRealtimeFailed => "call.in-progress.error-providerfault-phonic-realtime-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPlayht502GatewayError => "call.in-progress.error-providerfault-playht-502-gateway-error",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPlayht504GatewayError => "call.in-progress.error-providerfault-playht-504-gateway-error",
+                ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRimeAiLlmFailed => "call.in-progress.error-providerfault-rime-ai-llm-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpod500ServerError => "call.in-progress.error-providerfault-runpod-500-server-error",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpod503ServerOverloadedError => "call.in-progress.error-providerfault-runpod-503-server-overloaded-error",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpodLlmFailed => "call.in-progress.error-providerfault-runpod-llm-failed",
@@ -2653,6 +2683,7 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiReturning500InvalidSchema => "call.in-progress.error-vapifault-assembly-ai-returning-500-invalid-schema",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiReturning500WordBoostParsingFailed => "call.in-progress.error-vapifault-assembly-ai-returning-500-word-boost-parsing-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiTranscriberFailed => "call.in-progress.error-vapifault-assembly-ai-transcriber-failed",
+                ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiVoiceFailed => "call.in-progress.error-vapifault-assembly-ai-voice-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssistantHandoffStartFailed => "call.in-progress.error-vapifault-assistant-handoff-start-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAzureOpenai400BadRequestValidationFailed => "call.in-progress.error-vapifault-azure-openai-400-bad-request-validation-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAzureOpenai401Unauthorized => "call.in-progress.error-vapifault-azure-openai-401-unauthorized",
@@ -2764,6 +2795,7 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi401Unauthorized => "call.in-progress.error-vapifault-perplexity-ai-401-unauthorized",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi403ModelAccessDenied => "call.in-progress.error-vapifault-perplexity-ai-403-model-access-denied",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi429ExceededQuota => "call.in-progress.error-vapifault-perplexity-ai-429-exceeded-quota",
+                ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPhonicNotAvailable => "call.in-progress.error-vapifault-phonic-not-available",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht401Unauthorized => "call.in-progress.error-vapifault-playht-401-unauthorized",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenApiAccessNotAvailable => "call.in-progress.error-vapifault-playht-403-forbidden-api-access-not-available",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenOutOfCharacters => "call.in-progress.error-vapifault-playht-403-forbidden-out-of-characters",
@@ -2807,6 +2839,7 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapi429ExceededQuota => "call.in-progress.error-vapifault-vapi-429-exceeded-quota",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiLlmFailed => "call.in-progress.error-vapifault-vapi-llm-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiTranscriberFailed => "call.in-progress.error-vapifault-vapi-transcriber-failed",
+                ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiTranscriberRetiredModel => "call.in-progress.error-vapifault-vapi-transcriber-retired-model",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiVoiceFailed => "call.in-progress.error-vapifault-vapi-voice-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultWellsaidVoiceFailed => "call.in-progress.error-vapifault-wellsaid-voice-failed",
                 ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultWorkerDied => "call.in-progress.error-vapifault-worker-died",
@@ -2898,6 +2931,7 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiReturning500InvalidSchema => "pipeline-error-assembly-ai-returning-500-invalid-schema",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiReturning500WordBoostParsingFailed => "pipeline-error-assembly-ai-returning-500-word-boost-parsing-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiTranscriberFailed => "pipeline-error-assembly-ai-transcriber-failed",
+                ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiVoiceFailed => "pipeline-error-assembly-ai-voice-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai400BadRequestValidationFailed => "pipeline-error-azure-openai-400-bad-request-validation-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai401Unauthorized => "pipeline-error-azure-openai-401-unauthorized",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai403ModelAccessDenied => "pipeline-error-azure-openai-403-model-access-denied",
@@ -3077,6 +3111,7 @@ namespace Vapi
                 ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberFailed => "pipeline-error-reson8-transcriber-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberInvalidConfig => "pipeline-error-reson8-transcriber-invalid-config",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberRateLimited => "pipeline-error-reson8-transcriber-rate-limited",
+                ServerMessageStatusUpdateEndedReason.PipelineErrorRimeAiLlmFailed => "pipeline-error-rime-ai-llm-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorRimeAiVoiceFailed => "pipeline-error-rime-ai-voice-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorRunpod400BadRequestValidationFailed => "pipeline-error-runpod-400-bad-request-validation-failed",
                 ServerMessageStatusUpdateEndedReason.PipelineErrorRunpod401Unauthorized => "pipeline-error-runpod-401-unauthorized",
@@ -3244,8 +3279,10 @@ namespace Vapi
                 "call.in-progress.error-providerfault-perplexity-ai-500-server-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAi500ServerError,
                 "call.in-progress.error-providerfault-perplexity-ai-503-server-overloaded-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAi503ServerOverloadedError,
                 "call.in-progress.error-providerfault-perplexity-ai-llm-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPerplexityAiLlmFailed,
+                "call.in-progress.error-providerfault-phonic-realtime-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPhonicRealtimeFailed,
                 "call.in-progress.error-providerfault-playht-502-gateway-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPlayht502GatewayError,
                 "call.in-progress.error-providerfault-playht-504-gateway-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultPlayht504GatewayError,
+                "call.in-progress.error-providerfault-rime-ai-llm-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRimeAiLlmFailed,
                 "call.in-progress.error-providerfault-runpod-500-server-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpod500ServerError,
                 "call.in-progress.error-providerfault-runpod-503-server-overloaded-error" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpod503ServerOverloadedError,
                 "call.in-progress.error-providerfault-runpod-llm-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorProviderfaultRunpodLlmFailed,
@@ -3286,6 +3323,7 @@ namespace Vapi
                 "call.in-progress.error-vapifault-assembly-ai-returning-500-invalid-schema" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiReturning500InvalidSchema,
                 "call.in-progress.error-vapifault-assembly-ai-returning-500-word-boost-parsing-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiReturning500WordBoostParsingFailed,
                 "call.in-progress.error-vapifault-assembly-ai-transcriber-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiTranscriberFailed,
+                "call.in-progress.error-vapifault-assembly-ai-voice-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssemblyAiVoiceFailed,
                 "call.in-progress.error-vapifault-assistant-handoff-start-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAssistantHandoffStartFailed,
                 "call.in-progress.error-vapifault-azure-openai-400-bad-request-validation-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAzureOpenai400BadRequestValidationFailed,
                 "call.in-progress.error-vapifault-azure-openai-401-unauthorized" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultAzureOpenai401Unauthorized,
@@ -3397,6 +3435,7 @@ namespace Vapi
                 "call.in-progress.error-vapifault-perplexity-ai-401-unauthorized" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi401Unauthorized,
                 "call.in-progress.error-vapifault-perplexity-ai-403-model-access-denied" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi403ModelAccessDenied,
                 "call.in-progress.error-vapifault-perplexity-ai-429-exceeded-quota" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPerplexityAi429ExceededQuota,
+                "call.in-progress.error-vapifault-phonic-not-available" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPhonicNotAvailable,
                 "call.in-progress.error-vapifault-playht-401-unauthorized" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht401Unauthorized,
                 "call.in-progress.error-vapifault-playht-403-forbidden-api-access-not-available" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenApiAccessNotAvailable,
                 "call.in-progress.error-vapifault-playht-403-forbidden-out-of-characters" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultPlayht403ForbiddenOutOfCharacters,
@@ -3440,6 +3479,7 @@ namespace Vapi
                 "call.in-progress.error-vapifault-vapi-429-exceeded-quota" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapi429ExceededQuota,
                 "call.in-progress.error-vapifault-vapi-llm-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiLlmFailed,
                 "call.in-progress.error-vapifault-vapi-transcriber-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiTranscriberFailed,
+                "call.in-progress.error-vapifault-vapi-transcriber-retired-model" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiTranscriberRetiredModel,
                 "call.in-progress.error-vapifault-vapi-voice-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultVapiVoiceFailed,
                 "call.in-progress.error-vapifault-wellsaid-voice-failed" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultWellsaidVoiceFailed,
                 "call.in-progress.error-vapifault-worker-died" => ServerMessageStatusUpdateEndedReason.CallInProgressErrorVapifaultWorkerDied,
@@ -3531,6 +3571,7 @@ namespace Vapi
                 "pipeline-error-assembly-ai-returning-500-invalid-schema" => ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiReturning500InvalidSchema,
                 "pipeline-error-assembly-ai-returning-500-word-boost-parsing-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiReturning500WordBoostParsingFailed,
                 "pipeline-error-assembly-ai-transcriber-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiTranscriberFailed,
+                "pipeline-error-assembly-ai-voice-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorAssemblyAiVoiceFailed,
                 "pipeline-error-azure-openai-400-bad-request-validation-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai400BadRequestValidationFailed,
                 "pipeline-error-azure-openai-401-unauthorized" => ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai401Unauthorized,
                 "pipeline-error-azure-openai-403-model-access-denied" => ServerMessageStatusUpdateEndedReason.PipelineErrorAzureOpenai403ModelAccessDenied,
@@ -3710,6 +3751,7 @@ namespace Vapi
                 "pipeline-error-reson8-transcriber-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberFailed,
                 "pipeline-error-reson8-transcriber-invalid-config" => ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberInvalidConfig,
                 "pipeline-error-reson8-transcriber-rate-limited" => ServerMessageStatusUpdateEndedReason.PipelineErrorReson8TranscriberRateLimited,
+                "pipeline-error-rime-ai-llm-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorRimeAiLlmFailed,
                 "pipeline-error-rime-ai-voice-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorRimeAiVoiceFailed,
                 "pipeline-error-runpod-400-bad-request-validation-failed" => ServerMessageStatusUpdateEndedReason.PipelineErrorRunpod400BadRequestValidationFailed,
                 "pipeline-error-runpod-401-unauthorized" => ServerMessageStatusUpdateEndedReason.PipelineErrorRunpod401Unauthorized,

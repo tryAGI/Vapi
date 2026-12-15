@@ -40,6 +40,10 @@ namespace Vapi
         ///
         /// </summary>
         GrokBeta,
+        /// <summary>
+        ///
+        /// </summary>
+        GrokVoice30,
     }
 
     /// <summary>
@@ -62,6 +66,7 @@ namespace Vapi
                 XaiModelModel.Grok4200309Reasoning => "grok-4.20-0309-reasoning",
                 XaiModelModel.Grok43 => "grok-4.3",
                 XaiModelModel.GrokBeta => "grok-beta",
+                XaiModelModel.GrokVoice30 => "grok-voice-3.0",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -80,6 +85,7 @@ namespace Vapi
                 "grok-4.20-0309-reasoning" => XaiModelModel.Grok4200309Reasoning,
                 "grok-4.3" => XaiModelModel.Grok43,
                 "grok-beta" => XaiModelModel.GrokBeta,
+                "grok-voice-3.0" => XaiModelModel.GrokVoice30,
                 _ => null,
             };
         }

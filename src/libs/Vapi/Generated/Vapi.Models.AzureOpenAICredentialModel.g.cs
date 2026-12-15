@@ -136,6 +136,10 @@ namespace Vapi
         ///
         /// </summary>
         Gpt6Luna20260922,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt6Sol,
     }
 
     /// <summary>
@@ -182,6 +186,7 @@ namespace Vapi
                 AzureOpenAICredentialModel.Gpt56Terra20260709 => "gpt-5.6-terra-2026-07-09",
                 AzureOpenAICredentialModel.Gpt6Luna => "gpt-6-luna",
                 AzureOpenAICredentialModel.Gpt6Luna20260922 => "gpt-6-luna-2026-09-22",
+                AzureOpenAICredentialModel.Gpt6Sol => "gpt-6-sol",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -224,6 +229,7 @@ namespace Vapi
                 "gpt-5.6-terra-2026-07-09" => AzureOpenAICredentialModel.Gpt56Terra20260709,
                 "gpt-6-luna" => AzureOpenAICredentialModel.Gpt6Luna,
                 "gpt-6-luna-2026-09-22" => AzureOpenAICredentialModel.Gpt6Luna20260922,
+                "gpt-6-sol" => AzureOpenAICredentialModel.Gpt6Sol,
                 _ => null,
             };
         }

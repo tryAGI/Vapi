@@ -4,284 +4,268 @@
 namespace Vapi
 {
     /// <summary>
-    /// Available voices by language:<br/>
-    /// • en: Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna<br/>
-    /// • zh: Yichen, Xiaoyin, Xinyi, Jing<br/>
-    /// • nl: Erik, Katrien, Lennart, Lore<br/>
-    /// • fr: Alain, Hélène, Mathieu, Étienne<br/>
-    /// • de: Johanna, Josef<br/>
-    /// • it: Gianni, Orietta<br/>
-    /// • ja: Asuka, Satoshi<br/>
-    /// • ko: Hyunwoo, Minji, Seojun, Yoona<br/>
-    /// • pl: Szymon, Wojciech<br/>
-    /// • pt: Heitor, Maitê<br/>
-    /// • es: Diego, Lupita, Miguel, Rafael<br/>
-    /// • ru: Svetlana, Elena, Dmitry, Nikolai<br/>
-    /// • hi: Riya, Manoj<br/>
-    /// • he: Yael, Oren<br/>
-    /// • ar: Nour, Omar<br/>
-    /// Example: Alex
+    ///
     /// </summary>
     public enum FallbackInworldVoiceVoiceId
     {
         /// <summary>
-        /// Alain, Hélène, Mathieu, Étienne
+        ///
         /// </summary>
         Alain,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Alex,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Ashley,
         /// <summary>
-        /// Asuka, Satoshi
+        ///
         /// </summary>
         Asuka,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Blake,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Carter,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Clive,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Craig,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Deborah,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Dennis,
         /// <summary>
-        /// Diego, Lupita, Miguel, Rafael
+        ///
         /// </summary>
         Diego,
         /// <summary>
-        /// Svetlana, Elena, Dmitry, Nikolai
+        ///
         /// </summary>
         Dmitry,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Dominus,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Edward,
         /// <summary>
-        /// Svetlana, Elena, Dmitry, Nikolai
+        ///
         /// </summary>
         Elena,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Elizabeth,
         /// <summary>
-        /// Erik, Katrien, Lennart, Lore
+        ///
         /// </summary>
         Erik,
         /// <summary>
-        /// Gianni, Orietta
+        ///
         /// </summary>
         Gianni,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Hades,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Hana,
         /// <summary>
-        /// Heitor, Maitê
+        ///
         /// </summary>
         Heitor,
         /// <summary>
-        /// Hyunwoo, Minji, Seojun, Yoona
+        ///
         /// </summary>
         Hyunwoo,
         /// <summary>
-        /// Alain, Hélène, Mathieu, Étienne
+        ///
         /// </summary>
         Hélène,
         /// <summary>
-        /// Yichen, Xiaoyin, Xinyi, Jing
+        ///
         /// </summary>
         Jing,
         /// <summary>
-        /// Johanna, Josef
+        ///
         /// </summary>
         Johanna,
         /// <summary>
-        /// Johanna, Josef
+        ///
         /// </summary>
         Josef,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Julia,
         /// <summary>
-        /// Erik, Katrien, Lennart, Lore
+        ///
         /// </summary>
         Katrien,
         /// <summary>
-        /// Erik, Katrien, Lennart, Lore
+        ///
         /// </summary>
         Lennart,
         /// <summary>
-        /// Erik, Katrien, Lennart, Lore
+        ///
         /// </summary>
         Lore,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Luna,
         /// <summary>
-        /// Diego, Lupita, Miguel, Rafael
+        ///
         /// </summary>
         Lupita,
         /// <summary>
-        /// Heitor, Maitê
+        ///
         /// </summary>
         Maitê,
         /// <summary>
-        /// Riya, Manoj
+        ///
         /// </summary>
         Manoj,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Mark,
         /// <summary>
-        /// Alain, Hélène, Mathieu, Étienne
+        ///
         /// </summary>
         Mathieu,
         /// <summary>
-        /// Diego, Lupita, Miguel, Rafael
+        ///
         /// </summary>
         Miguel,
         /// <summary>
-        /// Hyunwoo, Minji, Seojun, Yoona
+        ///
         /// </summary>
         Minji,
         /// <summary>
-        /// Svetlana, Elena, Dmitry, Nikolai
+        ///
         /// </summary>
         Nikolai,
         /// <summary>
-        /// Nour, Omar
+        ///
         /// </summary>
         Nour,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Olivia,
         /// <summary>
-        /// Nour, Omar
+        ///
         /// </summary>
         Omar,
         /// <summary>
-        /// Yael, Oren
+        ///
         /// </summary>
         Oren,
         /// <summary>
-        /// Gianni, Orietta
+        ///
         /// </summary>
         Orietta,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Pixie,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Priya,
         /// <summary>
-        /// Diego, Lupita, Miguel, Rafael
+        ///
         /// </summary>
         Rafael,
         /// <summary>
-        /// Riya, Manoj
+        ///
         /// </summary>
         Riya,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Ronald,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Sarah,
         /// <summary>
-        /// Asuka, Satoshi
+        ///
         /// </summary>
         Satoshi,
         /// <summary>
-        /// Hyunwoo, Minji, Seojun, Yoona
+        ///
         /// </summary>
         Seojun,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Shaun,
         /// <summary>
-        /// Svetlana, Elena, Dmitry, Nikolai
+        ///
         /// </summary>
         Svetlana,
         /// <summary>
-        /// Szymon, Wojciech
+        ///
         /// </summary>
         Szymon,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Theodore,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Timothy,
         /// <summary>
-        /// Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna
+        ///
         /// </summary>
         Wendy,
         /// <summary>
-        /// Szymon, Wojciech
+        ///
         /// </summary>
         Wojciech,
         /// <summary>
-        /// Yichen, Xiaoyin, Xinyi, Jing
+        ///
         /// </summary>
         Xiaoyin,
         /// <summary>
-        /// Yichen, Xiaoyin, Xinyi, Jing
+        ///
         /// </summary>
         Xinyi,
         /// <summary>
-        /// Yael, Oren
+        ///
         /// </summary>
         Yael,
         /// <summary>
-        /// Yichen, Xiaoyin, Xinyi, Jing
+        ///
         /// </summary>
         Yichen,
         /// <summary>
-        /// Hyunwoo, Minji, Seojun, Yoona
+        ///
         /// </summary>
         Yoona,
         /// <summary>
-        /// Alain, Hélène, Mathieu, Étienne
+        ///
         /// </summary>
         Étienne,
     }

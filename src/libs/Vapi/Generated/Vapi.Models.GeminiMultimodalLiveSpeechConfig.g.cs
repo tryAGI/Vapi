@@ -11,9 +11,14 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("languageCode")]
+        public string? LanguageCode { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceConfig")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.GeminiMultimodalLiveVoiceConfig VoiceConfig { get; set; }
+        public global::Vapi.GeminiMultimodalLiveVoiceConfig? VoiceConfig { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -24,14 +29,17 @@ namespace Vapi
         /// <summary>
         /// Initializes a new instance of the <see cref="GeminiMultimodalLiveSpeechConfig" /> class.
         /// </summary>
+        /// <param name="languageCode"></param>
         /// <param name="voiceConfig"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public GeminiMultimodalLiveSpeechConfig(
-            global::Vapi.GeminiMultimodalLiveVoiceConfig voiceConfig)
+            string? languageCode,
+            global::Vapi.GeminiMultimodalLiveVoiceConfig? voiceConfig)
         {
-            this.VoiceConfig = voiceConfig ?? throw new global::System.ArgumentNullException(nameof(voiceConfig));
+            this.LanguageCode = languageCode;
+            this.VoiceConfig = voiceConfig;
         }
 
         /// <summary>

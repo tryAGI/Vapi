@@ -684,6 +684,43 @@ namespace Vapi
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
+        public global::Vapi.CreateGoogleVertexCredentialDTO? GoogleVertex { get; init; }
+#else
+        public global::Vapi.CreateGoogleVertexCredentialDTO? GoogleVertex { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(GoogleVertex))]
+#endif
+        public bool IsGoogleVertex => GoogleVertex != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickGoogleVertex(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Vapi.CreateGoogleVertexCredentialDTO? value)
+        {
+            value = GoogleVertex;
+            return IsGoogleVertex;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vapi.CreateGoogleVertexCredentialDTO PickGoogleVertex() => GoogleVertex is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'GoogleVertex' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
         public global::Vapi.CreateGoogleCredentialDTO? Google { get; init; }
 #else
         public global::Vapi.CreateGoogleCredentialDTO? Google { get; }
@@ -2576,6 +2613,29 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator CredentialsItem14(global::Vapi.CreateGoogleVertexCredentialDTO value) => new CredentialsItem14((global::Vapi.CreateGoogleVertexCredentialDTO?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Vapi.CreateGoogleVertexCredentialDTO?(CredentialsItem14 @this) => @this.GoogleVertex;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CredentialsItem14(global::Vapi.CreateGoogleVertexCredentialDTO? value)
+        {
+            GoogleVertex = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static CredentialsItem14 FromGoogleVertex(global::Vapi.CreateGoogleVertexCredentialDTO? value) => new CredentialsItem14(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator CredentialsItem14(global::Vapi.CreateGoogleCredentialDTO value) => new CredentialsItem14((global::Vapi.CreateGoogleCredentialDTO?)value);
 
         /// <summary>
@@ -3516,6 +3576,7 @@ namespace Vapi
             global::Vapi.CreateGcpCredentialDTO? gcp,
             global::Vapi.CreateGladiaCredentialDTO? gladia,
             global::Vapi.CreateGoHighLevelCredentialDTO? gohighlevel,
+            global::Vapi.CreateGoogleVertexCredentialDTO? googleVertex,
             global::Vapi.CreateGoogleCredentialDTO? google,
             global::Vapi.CreateGroqCredentialDTO? groq,
             global::Vapi.CreateHumeCredentialDTO? hume,
@@ -3578,6 +3639,7 @@ namespace Vapi
             Gcp = gcp;
             Gladia = gladia;
             Gohighlevel = gohighlevel;
+            GoogleVertex = googleVertex;
             Google = google;
             Groq = groq;
             Hume = hume;
@@ -3664,6 +3726,7 @@ namespace Vapi
             Hume as object ??
             Groq as object ??
             Google as object ??
+            GoogleVertex as object ??
             Gohighlevel as object ??
             Gladia as object ??
             Gcp as object ??
@@ -3706,6 +3769,7 @@ namespace Vapi
             Gcp?.ToString() ??
             Gladia?.ToString() ??
             Gohighlevel?.ToString() ??
+            GoogleVertex?.ToString() ??
             Google?.ToString() ??
             Groq?.ToString() ??
             Hume?.ToString() ??
@@ -3753,7 +3817,7 @@ namespace Vapi
         /// </summary>
         public bool Validate()
         {
-            return IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && IsSlackWebhook;
+            return IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && IsMinimax && !IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && IsWellsaid && !IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && IsEmail && !IsSlackWebhook || !IsAnthropic && !IsAnthropicBedrock && !IsAnyscale && !IsAssemblyAi && !IsAzure && !IsAzureOpenai && !IsByoSipTrunk && !IsCartesia && !IsCerebras && !IsCloudflare && !IsCustomLlm && !IsDeepgram && !IsDeepinfra && !IsDeepSeek && !IsElevenlabs && !IsGcp && !IsGladia && !IsGohighlevel && !IsGoogleVertex && !IsGoogle && !IsGroq && !IsHume && !IsInflectionAi && !IsLangfuse && !IsLmnt && !IsMake && !IsMistral && !IsNeuphonic && !IsOpenai && !IsOpenrouter && !IsPerplexityAi && !IsPlayht && !IsRimeAi && !IsRunpod && !IsS3 && !IsS3Compatible && !IsSmallestAi && !IsSpeechmatics && !IsSoniox && !IsReson8 && !IsSupabase && !IsTavus && !IsTogetherAi && !IsTwilio && !IsVonage && !IsWebhook && !IsCustomCredential && !IsXai && !IsMicrosoft && !IsGoogleCalendarOauth2Client && !IsGoogleCalendarOauth2Authorization && !IsGoogleSheetsOauth2Authorization && !IsSlackOauth2Authorization && !IsGhlOauth2Authorization && !IsInworld && !IsMinimax && !IsWellsaid && !IsEmail && IsSlackWebhook;
         }
 
         /// <summary>
@@ -3778,6 +3842,7 @@ namespace Vapi
             global::System.Func<global::Vapi.CreateGcpCredentialDTO, TResult>? gcp = null,
             global::System.Func<global::Vapi.CreateGladiaCredentialDTO, TResult>? gladia = null,
             global::System.Func<global::Vapi.CreateGoHighLevelCredentialDTO, TResult>? gohighlevel = null,
+            global::System.Func<global::Vapi.CreateGoogleVertexCredentialDTO, TResult>? googleVertex = null,
             global::System.Func<global::Vapi.CreateGoogleCredentialDTO, TResult>? google = null,
             global::System.Func<global::Vapi.CreateGroqCredentialDTO, TResult>? groq = null,
             global::System.Func<global::Vapi.CreateHumeCredentialDTO, TResult>? hume = null,
@@ -3897,165 +3962,169 @@ namespace Vapi
             {
                 return gohighlevel(__value17);
             }
-            else if (Google is { } __value18 && google != null)
+            else if (GoogleVertex is { } __value18 && googleVertex != null)
             {
-                return google(__value18);
+                return googleVertex(__value18);
             }
-            else if (Groq is { } __value19 && groq != null)
+            else if (Google is { } __value19 && google != null)
             {
-                return groq(__value19);
+                return google(__value19);
             }
-            else if (Hume is { } __value20 && hume != null)
+            else if (Groq is { } __value20 && groq != null)
             {
-                return hume(__value20);
+                return groq(__value20);
             }
-            else if (InflectionAi is { } __value21 && inflectionAi != null)
+            else if (Hume is { } __value21 && hume != null)
             {
-                return inflectionAi(__value21);
+                return hume(__value21);
             }
-            else if (Langfuse is { } __value22 && langfuse != null)
+            else if (InflectionAi is { } __value22 && inflectionAi != null)
             {
-                return langfuse(__value22);
+                return inflectionAi(__value22);
             }
-            else if (Lmnt is { } __value23 && lmnt != null)
+            else if (Langfuse is { } __value23 && langfuse != null)
             {
-                return lmnt(__value23);
+                return langfuse(__value23);
             }
-            else if (Make is { } __value24 && make != null)
+            else if (Lmnt is { } __value24 && lmnt != null)
             {
-                return make(__value24);
+                return lmnt(__value24);
             }
-            else if (Mistral is { } __value25 && mistral != null)
+            else if (Make is { } __value25 && make != null)
             {
-                return mistral(__value25);
+                return make(__value25);
             }
-            else if (Neuphonic is { } __value26 && neuphonic != null)
+            else if (Mistral is { } __value26 && mistral != null)
             {
-                return neuphonic(__value26);
+                return mistral(__value26);
             }
-            else if (Openai is { } __value27 && openai != null)
+            else if (Neuphonic is { } __value27 && neuphonic != null)
             {
-                return openai(__value27);
+                return neuphonic(__value27);
             }
-            else if (Openrouter is { } __value28 && openrouter != null)
+            else if (Openai is { } __value28 && openai != null)
             {
-                return openrouter(__value28);
+                return openai(__value28);
             }
-            else if (PerplexityAi is { } __value29 && perplexityAi != null)
+            else if (Openrouter is { } __value29 && openrouter != null)
             {
-                return perplexityAi(__value29);
+                return openrouter(__value29);
             }
-            else if (Playht is { } __value30 && playht != null)
+            else if (PerplexityAi is { } __value30 && perplexityAi != null)
             {
-                return playht(__value30);
+                return perplexityAi(__value30);
             }
-            else if (RimeAi is { } __value31 && rimeAi != null)
+            else if (Playht is { } __value31 && playht != null)
             {
-                return rimeAi(__value31);
+                return playht(__value31);
             }
-            else if (Runpod is { } __value32 && runpod != null)
+            else if (RimeAi is { } __value32 && rimeAi != null)
             {
-                return runpod(__value32);
+                return rimeAi(__value32);
             }
-            else if (S3 is { } __value33 && s3 != null)
+            else if (Runpod is { } __value33 && runpod != null)
             {
-                return s3(__value33);
+                return runpod(__value33);
             }
-            else if (S3Compatible is { } __value34 && s3Compatible != null)
+            else if (S3 is { } __value34 && s3 != null)
             {
-                return s3Compatible(__value34);
+                return s3(__value34);
             }
-            else if (SmallestAi is { } __value35 && smallestAi != null)
+            else if (S3Compatible is { } __value35 && s3Compatible != null)
             {
-                return smallestAi(__value35);
+                return s3Compatible(__value35);
             }
-            else if (Speechmatics is { } __value36 && speechmatics != null)
+            else if (SmallestAi is { } __value36 && smallestAi != null)
             {
-                return speechmatics(__value36);
+                return smallestAi(__value36);
             }
-            else if (Soniox is { } __value37 && soniox != null)
+            else if (Speechmatics is { } __value37 && speechmatics != null)
             {
-                return soniox(__value37);
+                return speechmatics(__value37);
             }
-            else if (Reson8 is { } __value38 && reson8 != null)
+            else if (Soniox is { } __value38 && soniox != null)
             {
-                return reson8(__value38);
+                return soniox(__value38);
             }
-            else if (Supabase is { } __value39 && supabase != null)
+            else if (Reson8 is { } __value39 && reson8 != null)
             {
-                return supabase(__value39);
+                return reson8(__value39);
             }
-            else if (Tavus is { } __value40 && tavus != null)
+            else if (Supabase is { } __value40 && supabase != null)
             {
-                return tavus(__value40);
+                return supabase(__value40);
             }
-            else if (TogetherAi is { } __value41 && togetherAi != null)
+            else if (Tavus is { } __value41 && tavus != null)
             {
-                return togetherAi(__value41);
+                return tavus(__value41);
             }
-            else if (Twilio is { } __value42 && twilio != null)
+            else if (TogetherAi is { } __value42 && togetherAi != null)
             {
-                return twilio(__value42);
+                return togetherAi(__value42);
             }
-            else if (Vonage is { } __value43 && vonage != null)
+            else if (Twilio is { } __value43 && twilio != null)
             {
-                return vonage(__value43);
+                return twilio(__value43);
             }
-            else if (Webhook is { } __value44 && webhook != null)
+            else if (Vonage is { } __value44 && vonage != null)
             {
-                return webhook(__value44);
+                return vonage(__value44);
             }
-            else if (CustomCredential is { } __value45 && customCredential != null)
+            else if (Webhook is { } __value45 && webhook != null)
             {
-                return customCredential(__value45);
+                return webhook(__value45);
             }
-            else if (Xai is { } __value46 && xai != null)
+            else if (CustomCredential is { } __value46 && customCredential != null)
             {
-                return xai(__value46);
+                return customCredential(__value46);
             }
-            else if (Microsoft is { } __value47 && microsoft != null)
+            else if (Xai is { } __value47 && xai != null)
             {
-                return microsoft(__value47);
+                return xai(__value47);
             }
-            else if (GoogleCalendarOauth2Client is { } __value48 && googleCalendarOauth2Client != null)
+            else if (Microsoft is { } __value48 && microsoft != null)
             {
-                return googleCalendarOauth2Client(__value48);
+                return microsoft(__value48);
             }
-            else if (GoogleCalendarOauth2Authorization is { } __value49 && googleCalendarOauth2Authorization != null)
+            else if (GoogleCalendarOauth2Client is { } __value49 && googleCalendarOauth2Client != null)
             {
-                return googleCalendarOauth2Authorization(__value49);
+                return googleCalendarOauth2Client(__value49);
             }
-            else if (GoogleSheetsOauth2Authorization is { } __value50 && googleSheetsOauth2Authorization != null)
+            else if (GoogleCalendarOauth2Authorization is { } __value50 && googleCalendarOauth2Authorization != null)
             {
-                return googleSheetsOauth2Authorization(__value50);
+                return googleCalendarOauth2Authorization(__value50);
             }
-            else if (SlackOauth2Authorization is { } __value51 && slackOauth2Authorization != null)
+            else if (GoogleSheetsOauth2Authorization is { } __value51 && googleSheetsOauth2Authorization != null)
             {
-                return slackOauth2Authorization(__value51);
+                return googleSheetsOauth2Authorization(__value51);
             }
-            else if (GhlOauth2Authorization is { } __value52 && ghlOauth2Authorization != null)
+            else if (SlackOauth2Authorization is { } __value52 && slackOauth2Authorization != null)
             {
-                return ghlOauth2Authorization(__value52);
+                return slackOauth2Authorization(__value52);
             }
-            else if (Inworld is { } __value53 && inworld != null)
+            else if (GhlOauth2Authorization is { } __value53 && ghlOauth2Authorization != null)
             {
-                return inworld(__value53);
+                return ghlOauth2Authorization(__value53);
             }
-            else if (Minimax is { } __value54 && minimax != null)
+            else if (Inworld is { } __value54 && inworld != null)
             {
-                return minimax(__value54);
+                return inworld(__value54);
             }
-            else if (Wellsaid is { } __value55 && wellsaid != null)
+            else if (Minimax is { } __value55 && minimax != null)
             {
-                return wellsaid(__value55);
+                return minimax(__value55);
             }
-            else if (Email is { } __value56 && email != null)
+            else if (Wellsaid is { } __value56 && wellsaid != null)
             {
-                return email(__value56);
+                return wellsaid(__value56);
             }
-            else if (SlackWebhook is { } __value57 && slackWebhook != null)
+            else if (Email is { } __value57 && email != null)
             {
-                return slackWebhook(__value57);
+                return email(__value57);
+            }
+            else if (SlackWebhook is { } __value58 && slackWebhook != null)
+            {
+                return slackWebhook(__value58);
             }
 
             return default(TResult);
@@ -4101,6 +4170,8 @@ namespace Vapi
 
             global::System.Action<global::Vapi.CreateGoHighLevelCredentialDTO>? gohighlevel = null,
 
+            global::System.Action<global::Vapi.CreateGoogleVertexCredentialDTO>? googleVertex = null,
+
             global::System.Action<global::Vapi.CreateGoogleCredentialDTO>? google = null,
 
             global::System.Action<global::Vapi.CreateGroqCredentialDTO>? groq = null,
@@ -4259,165 +4330,169 @@ namespace Vapi
             {
                 gohighlevel?.Invoke(__value17);
             }
-            else if (Google is { } __value18)
+            else if (GoogleVertex is { } __value18)
             {
-                google?.Invoke(__value18);
+                googleVertex?.Invoke(__value18);
             }
-            else if (Groq is { } __value19)
+            else if (Google is { } __value19)
             {
-                groq?.Invoke(__value19);
+                google?.Invoke(__value19);
             }
-            else if (Hume is { } __value20)
+            else if (Groq is { } __value20)
             {
-                hume?.Invoke(__value20);
+                groq?.Invoke(__value20);
             }
-            else if (InflectionAi is { } __value21)
+            else if (Hume is { } __value21)
             {
-                inflectionAi?.Invoke(__value21);
+                hume?.Invoke(__value21);
             }
-            else if (Langfuse is { } __value22)
+            else if (InflectionAi is { } __value22)
             {
-                langfuse?.Invoke(__value22);
+                inflectionAi?.Invoke(__value22);
             }
-            else if (Lmnt is { } __value23)
+            else if (Langfuse is { } __value23)
             {
-                lmnt?.Invoke(__value23);
+                langfuse?.Invoke(__value23);
             }
-            else if (Make is { } __value24)
+            else if (Lmnt is { } __value24)
             {
-                make?.Invoke(__value24);
+                lmnt?.Invoke(__value24);
             }
-            else if (Mistral is { } __value25)
+            else if (Make is { } __value25)
             {
-                mistral?.Invoke(__value25);
+                make?.Invoke(__value25);
             }
-            else if (Neuphonic is { } __value26)
+            else if (Mistral is { } __value26)
             {
-                neuphonic?.Invoke(__value26);
+                mistral?.Invoke(__value26);
             }
-            else if (Openai is { } __value27)
+            else if (Neuphonic is { } __value27)
             {
-                openai?.Invoke(__value27);
+                neuphonic?.Invoke(__value27);
             }
-            else if (Openrouter is { } __value28)
+            else if (Openai is { } __value28)
             {
-                openrouter?.Invoke(__value28);
+                openai?.Invoke(__value28);
             }
-            else if (PerplexityAi is { } __value29)
+            else if (Openrouter is { } __value29)
             {
-                perplexityAi?.Invoke(__value29);
+                openrouter?.Invoke(__value29);
             }
-            else if (Playht is { } __value30)
+            else if (PerplexityAi is { } __value30)
             {
-                playht?.Invoke(__value30);
+                perplexityAi?.Invoke(__value30);
             }
-            else if (RimeAi is { } __value31)
+            else if (Playht is { } __value31)
             {
-                rimeAi?.Invoke(__value31);
+                playht?.Invoke(__value31);
             }
-            else if (Runpod is { } __value32)
+            else if (RimeAi is { } __value32)
             {
-                runpod?.Invoke(__value32);
+                rimeAi?.Invoke(__value32);
             }
-            else if (S3 is { } __value33)
+            else if (Runpod is { } __value33)
             {
-                s3?.Invoke(__value33);
+                runpod?.Invoke(__value33);
             }
-            else if (S3Compatible is { } __value34)
+            else if (S3 is { } __value34)
             {
-                s3Compatible?.Invoke(__value34);
+                s3?.Invoke(__value34);
             }
-            else if (SmallestAi is { } __value35)
+            else if (S3Compatible is { } __value35)
             {
-                smallestAi?.Invoke(__value35);
+                s3Compatible?.Invoke(__value35);
             }
-            else if (Speechmatics is { } __value36)
+            else if (SmallestAi is { } __value36)
             {
-                speechmatics?.Invoke(__value36);
+                smallestAi?.Invoke(__value36);
             }
-            else if (Soniox is { } __value37)
+            else if (Speechmatics is { } __value37)
             {
-                soniox?.Invoke(__value37);
+                speechmatics?.Invoke(__value37);
             }
-            else if (Reson8 is { } __value38)
+            else if (Soniox is { } __value38)
             {
-                reson8?.Invoke(__value38);
+                soniox?.Invoke(__value38);
             }
-            else if (Supabase is { } __value39)
+            else if (Reson8 is { } __value39)
             {
-                supabase?.Invoke(__value39);
+                reson8?.Invoke(__value39);
             }
-            else if (Tavus is { } __value40)
+            else if (Supabase is { } __value40)
             {
-                tavus?.Invoke(__value40);
+                supabase?.Invoke(__value40);
             }
-            else if (TogetherAi is { } __value41)
+            else if (Tavus is { } __value41)
             {
-                togetherAi?.Invoke(__value41);
+                tavus?.Invoke(__value41);
             }
-            else if (Twilio is { } __value42)
+            else if (TogetherAi is { } __value42)
             {
-                twilio?.Invoke(__value42);
+                togetherAi?.Invoke(__value42);
             }
-            else if (Vonage is { } __value43)
+            else if (Twilio is { } __value43)
             {
-                vonage?.Invoke(__value43);
+                twilio?.Invoke(__value43);
             }
-            else if (Webhook is { } __value44)
+            else if (Vonage is { } __value44)
             {
-                webhook?.Invoke(__value44);
+                vonage?.Invoke(__value44);
             }
-            else if (CustomCredential is { } __value45)
+            else if (Webhook is { } __value45)
             {
-                customCredential?.Invoke(__value45);
+                webhook?.Invoke(__value45);
             }
-            else if (Xai is { } __value46)
+            else if (CustomCredential is { } __value46)
             {
-                xai?.Invoke(__value46);
+                customCredential?.Invoke(__value46);
             }
-            else if (Microsoft is { } __value47)
+            else if (Xai is { } __value47)
             {
-                microsoft?.Invoke(__value47);
+                xai?.Invoke(__value47);
             }
-            else if (GoogleCalendarOauth2Client is { } __value48)
+            else if (Microsoft is { } __value48)
             {
-                googleCalendarOauth2Client?.Invoke(__value48);
+                microsoft?.Invoke(__value48);
             }
-            else if (GoogleCalendarOauth2Authorization is { } __value49)
+            else if (GoogleCalendarOauth2Client is { } __value49)
             {
-                googleCalendarOauth2Authorization?.Invoke(__value49);
+                googleCalendarOauth2Client?.Invoke(__value49);
             }
-            else if (GoogleSheetsOauth2Authorization is { } __value50)
+            else if (GoogleCalendarOauth2Authorization is { } __value50)
             {
-                googleSheetsOauth2Authorization?.Invoke(__value50);
+                googleCalendarOauth2Authorization?.Invoke(__value50);
             }
-            else if (SlackOauth2Authorization is { } __value51)
+            else if (GoogleSheetsOauth2Authorization is { } __value51)
             {
-                slackOauth2Authorization?.Invoke(__value51);
+                googleSheetsOauth2Authorization?.Invoke(__value51);
             }
-            else if (GhlOauth2Authorization is { } __value52)
+            else if (SlackOauth2Authorization is { } __value52)
             {
-                ghlOauth2Authorization?.Invoke(__value52);
+                slackOauth2Authorization?.Invoke(__value52);
             }
-            else if (Inworld is { } __value53)
+            else if (GhlOauth2Authorization is { } __value53)
             {
-                inworld?.Invoke(__value53);
+                ghlOauth2Authorization?.Invoke(__value53);
             }
-            else if (Minimax is { } __value54)
+            else if (Inworld is { } __value54)
             {
-                minimax?.Invoke(__value54);
+                inworld?.Invoke(__value54);
             }
-            else if (Wellsaid is { } __value55)
+            else if (Minimax is { } __value55)
             {
-                wellsaid?.Invoke(__value55);
+                minimax?.Invoke(__value55);
             }
-            else if (Email is { } __value56)
+            else if (Wellsaid is { } __value56)
             {
-                email?.Invoke(__value56);
+                wellsaid?.Invoke(__value56);
             }
-            else if (SlackWebhook is { } __value57)
+            else if (Email is { } __value57)
             {
-                slackWebhook?.Invoke(__value57);
+                email?.Invoke(__value57);
+            }
+            else if (SlackWebhook is { } __value58)
+            {
+                slackWebhook?.Invoke(__value58);
             }
         }
 
@@ -4443,6 +4518,7 @@ namespace Vapi
             global::System.Action<global::Vapi.CreateGcpCredentialDTO>? gcp = null,
             global::System.Action<global::Vapi.CreateGladiaCredentialDTO>? gladia = null,
             global::System.Action<global::Vapi.CreateGoHighLevelCredentialDTO>? gohighlevel = null,
+            global::System.Action<global::Vapi.CreateGoogleVertexCredentialDTO>? googleVertex = null,
             global::System.Action<global::Vapi.CreateGoogleCredentialDTO>? google = null,
             global::System.Action<global::Vapi.CreateGroqCredentialDTO>? groq = null,
             global::System.Action<global::Vapi.CreateHumeCredentialDTO>? hume = null,
@@ -4562,165 +4638,169 @@ namespace Vapi
             {
                 gohighlevel?.Invoke(__value17);
             }
-            else if (Google is { } __value18)
+            else if (GoogleVertex is { } __value18)
             {
-                google?.Invoke(__value18);
+                googleVertex?.Invoke(__value18);
             }
-            else if (Groq is { } __value19)
+            else if (Google is { } __value19)
             {
-                groq?.Invoke(__value19);
+                google?.Invoke(__value19);
             }
-            else if (Hume is { } __value20)
+            else if (Groq is { } __value20)
             {
-                hume?.Invoke(__value20);
+                groq?.Invoke(__value20);
             }
-            else if (InflectionAi is { } __value21)
+            else if (Hume is { } __value21)
             {
-                inflectionAi?.Invoke(__value21);
+                hume?.Invoke(__value21);
             }
-            else if (Langfuse is { } __value22)
+            else if (InflectionAi is { } __value22)
             {
-                langfuse?.Invoke(__value22);
+                inflectionAi?.Invoke(__value22);
             }
-            else if (Lmnt is { } __value23)
+            else if (Langfuse is { } __value23)
             {
-                lmnt?.Invoke(__value23);
+                langfuse?.Invoke(__value23);
             }
-            else if (Make is { } __value24)
+            else if (Lmnt is { } __value24)
             {
-                make?.Invoke(__value24);
+                lmnt?.Invoke(__value24);
             }
-            else if (Mistral is { } __value25)
+            else if (Make is { } __value25)
             {
-                mistral?.Invoke(__value25);
+                make?.Invoke(__value25);
             }
-            else if (Neuphonic is { } __value26)
+            else if (Mistral is { } __value26)
             {
-                neuphonic?.Invoke(__value26);
+                mistral?.Invoke(__value26);
             }
-            else if (Openai is { } __value27)
+            else if (Neuphonic is { } __value27)
             {
-                openai?.Invoke(__value27);
+                neuphonic?.Invoke(__value27);
             }
-            else if (Openrouter is { } __value28)
+            else if (Openai is { } __value28)
             {
-                openrouter?.Invoke(__value28);
+                openai?.Invoke(__value28);
             }
-            else if (PerplexityAi is { } __value29)
+            else if (Openrouter is { } __value29)
             {
-                perplexityAi?.Invoke(__value29);
+                openrouter?.Invoke(__value29);
             }
-            else if (Playht is { } __value30)
+            else if (PerplexityAi is { } __value30)
             {
-                playht?.Invoke(__value30);
+                perplexityAi?.Invoke(__value30);
             }
-            else if (RimeAi is { } __value31)
+            else if (Playht is { } __value31)
             {
-                rimeAi?.Invoke(__value31);
+                playht?.Invoke(__value31);
             }
-            else if (Runpod is { } __value32)
+            else if (RimeAi is { } __value32)
             {
-                runpod?.Invoke(__value32);
+                rimeAi?.Invoke(__value32);
             }
-            else if (S3 is { } __value33)
+            else if (Runpod is { } __value33)
             {
-                s3?.Invoke(__value33);
+                runpod?.Invoke(__value33);
             }
-            else if (S3Compatible is { } __value34)
+            else if (S3 is { } __value34)
             {
-                s3Compatible?.Invoke(__value34);
+                s3?.Invoke(__value34);
             }
-            else if (SmallestAi is { } __value35)
+            else if (S3Compatible is { } __value35)
             {
-                smallestAi?.Invoke(__value35);
+                s3Compatible?.Invoke(__value35);
             }
-            else if (Speechmatics is { } __value36)
+            else if (SmallestAi is { } __value36)
             {
-                speechmatics?.Invoke(__value36);
+                smallestAi?.Invoke(__value36);
             }
-            else if (Soniox is { } __value37)
+            else if (Speechmatics is { } __value37)
             {
-                soniox?.Invoke(__value37);
+                speechmatics?.Invoke(__value37);
             }
-            else if (Reson8 is { } __value38)
+            else if (Soniox is { } __value38)
             {
-                reson8?.Invoke(__value38);
+                soniox?.Invoke(__value38);
             }
-            else if (Supabase is { } __value39)
+            else if (Reson8 is { } __value39)
             {
-                supabase?.Invoke(__value39);
+                reson8?.Invoke(__value39);
             }
-            else if (Tavus is { } __value40)
+            else if (Supabase is { } __value40)
             {
-                tavus?.Invoke(__value40);
+                supabase?.Invoke(__value40);
             }
-            else if (TogetherAi is { } __value41)
+            else if (Tavus is { } __value41)
             {
-                togetherAi?.Invoke(__value41);
+                tavus?.Invoke(__value41);
             }
-            else if (Twilio is { } __value42)
+            else if (TogetherAi is { } __value42)
             {
-                twilio?.Invoke(__value42);
+                togetherAi?.Invoke(__value42);
             }
-            else if (Vonage is { } __value43)
+            else if (Twilio is { } __value43)
             {
-                vonage?.Invoke(__value43);
+                twilio?.Invoke(__value43);
             }
-            else if (Webhook is { } __value44)
+            else if (Vonage is { } __value44)
             {
-                webhook?.Invoke(__value44);
+                vonage?.Invoke(__value44);
             }
-            else if (CustomCredential is { } __value45)
+            else if (Webhook is { } __value45)
             {
-                customCredential?.Invoke(__value45);
+                webhook?.Invoke(__value45);
             }
-            else if (Xai is { } __value46)
+            else if (CustomCredential is { } __value46)
             {
-                xai?.Invoke(__value46);
+                customCredential?.Invoke(__value46);
             }
-            else if (Microsoft is { } __value47)
+            else if (Xai is { } __value47)
             {
-                microsoft?.Invoke(__value47);
+                xai?.Invoke(__value47);
             }
-            else if (GoogleCalendarOauth2Client is { } __value48)
+            else if (Microsoft is { } __value48)
             {
-                googleCalendarOauth2Client?.Invoke(__value48);
+                microsoft?.Invoke(__value48);
             }
-            else if (GoogleCalendarOauth2Authorization is { } __value49)
+            else if (GoogleCalendarOauth2Client is { } __value49)
             {
-                googleCalendarOauth2Authorization?.Invoke(__value49);
+                googleCalendarOauth2Client?.Invoke(__value49);
             }
-            else if (GoogleSheetsOauth2Authorization is { } __value50)
+            else if (GoogleCalendarOauth2Authorization is { } __value50)
             {
-                googleSheetsOauth2Authorization?.Invoke(__value50);
+                googleCalendarOauth2Authorization?.Invoke(__value50);
             }
-            else if (SlackOauth2Authorization is { } __value51)
+            else if (GoogleSheetsOauth2Authorization is { } __value51)
             {
-                slackOauth2Authorization?.Invoke(__value51);
+                googleSheetsOauth2Authorization?.Invoke(__value51);
             }
-            else if (GhlOauth2Authorization is { } __value52)
+            else if (SlackOauth2Authorization is { } __value52)
             {
-                ghlOauth2Authorization?.Invoke(__value52);
+                slackOauth2Authorization?.Invoke(__value52);
             }
-            else if (Inworld is { } __value53)
+            else if (GhlOauth2Authorization is { } __value53)
             {
-                inworld?.Invoke(__value53);
+                ghlOauth2Authorization?.Invoke(__value53);
             }
-            else if (Minimax is { } __value54)
+            else if (Inworld is { } __value54)
             {
-                minimax?.Invoke(__value54);
+                inworld?.Invoke(__value54);
             }
-            else if (Wellsaid is { } __value55)
+            else if (Minimax is { } __value55)
             {
-                wellsaid?.Invoke(__value55);
+                minimax?.Invoke(__value55);
             }
-            else if (Email is { } __value56)
+            else if (Wellsaid is { } __value56)
             {
-                email?.Invoke(__value56);
+                wellsaid?.Invoke(__value56);
             }
-            else if (SlackWebhook is { } __value57)
+            else if (Email is { } __value57)
             {
-                slackWebhook?.Invoke(__value57);
+                email?.Invoke(__value57);
+            }
+            else if (SlackWebhook is { } __value58)
+            {
+                slackWebhook?.Invoke(__value58);
             }
         }
 
@@ -4767,6 +4847,8 @@ namespace Vapi
                 typeof(global::Vapi.CreateGladiaCredentialDTO),
                 Gohighlevel,
                 typeof(global::Vapi.CreateGoHighLevelCredentialDTO),
+                GoogleVertex,
+                typeof(global::Vapi.CreateGoogleVertexCredentialDTO),
                 Google,
                 typeof(global::Vapi.CreateGoogleCredentialDTO),
                 Groq,
@@ -4881,6 +4963,7 @@ namespace Vapi
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGcpCredentialDTO?>.Default.Equals(Gcp, other.Gcp) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGladiaCredentialDTO?>.Default.Equals(Gladia, other.Gladia) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGoHighLevelCredentialDTO?>.Default.Equals(Gohighlevel, other.Gohighlevel) &&
+                global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGoogleVertexCredentialDTO?>.Default.Equals(GoogleVertex, other.GoogleVertex) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGoogleCredentialDTO?>.Default.Equals(Google, other.Google) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateGroqCredentialDTO?>.Default.Equals(Groq, other.Groq) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vapi.CreateHumeCredentialDTO?>.Default.Equals(Hume, other.Hume) &&

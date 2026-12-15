@@ -52,9 +52,10 @@ namespace Vapi
         public required global::Vapi.AnthropicModelModel Model { get; set; }
 
         /// <summary>
-        /// Reasoning effort for claude-haiku-5-5. `none` turns thinking off. `low` to `max`<br/>
-        /// use adaptive thinking at that effort; higher effort can add latency before the<br/>
-        /// model speaks. Unset means `none`. Rejected for every other model.
+        /// Reasoning effort for claude-haiku-5-5 and claude-sonnet-5-5. `none` turns<br/>
+        /// thinking off. `low` to `max` use adaptive thinking at that effort; higher<br/>
+        /// effort can add latency before the model speaks. Unset means `none`.<br/>
+        /// Rejected for every other model.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("reasoningEffort")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnthropicModelReasoningEffortJsonConverter))]
@@ -82,7 +83,11 @@ namespace Vapi
         public double? Temperature { get; set; }
 
         /// <summary>
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("maxTokens")]
         public double? MaxTokens { get; set; }
@@ -136,9 +141,10 @@ namespace Vapi
         /// These are the options for the knowledge base.
         /// </param>
         /// <param name="reasoningEffort">
-        /// Reasoning effort for claude-haiku-5-5. `none` turns thinking off. `low` to `max`<br/>
-        /// use adaptive thinking at that effort; higher effort can add latency before the<br/>
-        /// model speaks. Unset means `none`. Rejected for every other model.
+        /// Reasoning effort for claude-haiku-5-5 and claude-sonnet-5-5. `none` turns<br/>
+        /// thinking off. `low` to `max` use adaptive thinking at that effort; higher<br/>
+        /// effort can add latency before the model speaks. Unset means `none`.<br/>
+        /// Rejected for every other model.
         /// </param>
         /// <param name="provider">
         /// The provider identifier for Anthropic.
@@ -152,7 +158,11 @@ namespace Vapi
         /// This is the temperature that will be used for calls. Default is 0.5.
         /// </param>
         /// <param name="maxTokens">
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </param>
         /// <param name="emotionRecognitionEnabled">
         /// This determines whether we detect user's emotion while they speak and send it as an additional info to model.<br/>

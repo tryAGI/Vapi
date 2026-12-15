@@ -44,7 +44,7 @@ namespace Vapi
         public global::Vapi.OneOf<global::Vapi.VapiSmartEndpointingPlan, global::Vapi.LivekitSmartEndpointingPlan, global::Vapi.CustomEndpointingModelSmartEndpointingPlan>? SmartEndpointingPlan { get; set; }
 
         /// <summary>
-        /// These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message.<br/>
+        /// These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message. Customer regexes match speech fragments across a silent keypad entry and exclude the entry itself.<br/>
         /// Usage:<br/>
         /// - If you have yes/no questions like "are you interested in a loan?", you can set a shorter timeout.<br/>
         /// - If you have questions where the customer may pause to look up information like "what's my account number?", you can set a longer timeout.<br/>
@@ -96,7 +96,7 @@ namespace Vapi
         /// If this is not set, the system will automatically use the transcriber's built-in endpointing capabilities if available.
         /// </param>
         /// <param name="customEndpointingRules">
-        /// These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message.<br/>
+        /// These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message. Customer regexes match speech fragments across a silent keypad entry and exclude the entry itself.<br/>
         /// Usage:<br/>
         /// - If you have yes/no questions like "are you interested in a loan?", you can set a shorter timeout.<br/>
         /// - If you have questions where the customer may pause to look up information like "what's my account number?", you can set a longer timeout.<br/>

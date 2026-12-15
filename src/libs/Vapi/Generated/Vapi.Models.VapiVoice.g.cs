@@ -25,13 +25,14 @@ namespace Vapi
         public global::Vapi.VapiVoiceProvider Provider { get; set; }
 
         /// <summary>
-        /// The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).<br/>
+        /// The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.<br/>
         /// Example: Clara
         /// </summary>
         /// <example>Clara</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.VapiVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.VapiVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// The Vapi voice routing generation. `latest` auto-updates to the newest generation; version 1 uses legacy mappings; version 2 can use xAI-backed voices when available. When omitted, Version 1 is used. Accepts the string channel ('latest', '1', '2'); legacy numeric values (1, 2) are also accepted and coerced to their string form.
@@ -77,7 +78,7 @@ namespace Vapi
         /// Initializes a new instance of the <see cref="VapiVoice" /> class.
         /// </summary>
         /// <param name="voiceId">
-        /// The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).<br/>
+        /// The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.<br/>
         /// Example: Clara
         /// </param>
         /// <param name="cachingEnabled">
@@ -109,7 +110,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public VapiVoice(
-            string voiceId,
+            global::Vapi.AnyOf<global::Vapi.VapiVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.VapiVoiceProvider provider,
             global::Vapi.OneOf<global::Vapi.VapiVoiceVersion2?, double?>? version,
@@ -120,7 +121,7 @@ namespace Vapi
         {
             this.CachingEnabled = cachingEnabled;
             this.Provider = provider;
-            this.VoiceId = voiceId ?? throw new global::System.ArgumentNullException(nameof(voiceId));
+            this.VoiceId = voiceId;
             this.Version = version;
             this.Speed = speed;
             this.Language = language;

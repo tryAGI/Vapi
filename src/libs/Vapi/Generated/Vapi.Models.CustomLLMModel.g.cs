@@ -51,6 +51,32 @@ namespace Vapi
         public global::Vapi.CustomLLMModelProvider Provider { get; set; }
 
         /// <summary>
+        /// On live HTTPS calls, send temperature and max_tokens only when the model<br/>
+        /// configuration sets temperature and maxTokens, respectively.<br/>
+        /// This overrides top-level values from destructured metadata.<br/>
+        /// Does not apply to chat, Evals, WebSocket, or workflow requests.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("defaultsOmitEnabled")]
+        public bool? DefaultsOmitEnabled { get; set; }
+
+        /// <summary>
+        /// Additional top-level request fields for live HTTPS calls. Allowed fields<br/>
+        /// override destructured metadata. Reserved keys: assistant, call, customer,<br/>
+        /// function_call, functions, max_tokens, messages, metadata, model, n,<br/>
+        /// parallel_tool_calls, phoneNumber, store, stream, stream_options,<br/>
+        /// temperature, timestamp, tool_choice, tools. Use defaultsOmitEnabled to omit unset<br/>
+        /// temperature and max_tokens. Null is not a deletion instruction; null<br/>
+        /// and empty values may not survive an API read or dashboard publish.<br/>
+        /// An assistant override replaces the saved extraBody entirely. Use {} in an<br/>
+        /// override to clear it.<br/>
+        /// Do not include secrets: the assembled request is logged.<br/>
+        /// Does not apply to chat, Evals, WebSocket, or workflow requests.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("extraBody")]
+        public object? ExtraBody { get; set; }
+
+        /// <summary>
         /// This determines whether metadata is sent in requests to the custom provider.<br/>
         /// - `off` will not send any metadata. payload will look like `{ messages }`<br/>
         /// - `variable` will send `assistant.metadata` as a variable on the payload. payload will look like `{ messages, metadata }`<br/>
@@ -104,7 +130,11 @@ namespace Vapi
         public double? Temperature { get; set; }
 
         /// <summary>
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("maxTokens")]
         public double? MaxTokens { get; set; }
@@ -163,6 +193,26 @@ namespace Vapi
         /// <param name="provider">
         /// This is the provider that will be used for the model. Any service, including your own server, that is compatible with the OpenAI API can be used.
         /// </param>
+        /// <param name="defaultsOmitEnabled">
+        /// On live HTTPS calls, send temperature and max_tokens only when the model<br/>
+        /// configuration sets temperature and maxTokens, respectively.<br/>
+        /// This overrides top-level values from destructured metadata.<br/>
+        /// Does not apply to chat, Evals, WebSocket, or workflow requests.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="extraBody">
+        /// Additional top-level request fields for live HTTPS calls. Allowed fields<br/>
+        /// override destructured metadata. Reserved keys: assistant, call, customer,<br/>
+        /// function_call, functions, max_tokens, messages, metadata, model, n,<br/>
+        /// parallel_tool_calls, phoneNumber, store, stream, stream_options,<br/>
+        /// temperature, timestamp, tool_choice, tools. Use defaultsOmitEnabled to omit unset<br/>
+        /// temperature and max_tokens. Null is not a deletion instruction; null<br/>
+        /// and empty values may not survive an API read or dashboard publish.<br/>
+        /// An assistant override replaces the saved extraBody entirely. Use {} in an<br/>
+        /// override to clear it.<br/>
+        /// Do not include secrets: the assembled request is logged.<br/>
+        /// Does not apply to chat, Evals, WebSocket, or workflow requests.
+        /// </param>
         /// <param name="metadataSendMode">
         /// This determines whether metadata is sent in requests to the custom provider.<br/>
         /// - `off` will not send any metadata. payload will look like `{ messages }`<br/>
@@ -186,7 +236,11 @@ namespace Vapi
         /// This is the temperature that will be used for calls. Default is 0.5.
         /// </param>
         /// <param name="maxTokens">
-        /// This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.
+        /// This is the max number of tokens that the assistant will be allowed to generate<br/>
+        /// in each turn of the conversation. Default is 250.<br/>
+        /// On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied<br/>
+        /// unless you set one. The Claude models send their 128,000-token maximum.<br/>
+        /// Reasoning uses output tokens, so a small cap can leave the reply empty.
         /// </param>
         /// <param name="emotionRecognitionEnabled">
         /// This determines whether we detect user's emotion while they speak and send it as an additional info to model.<br/>
@@ -210,6 +264,8 @@ namespace Vapi
             global::System.Collections.Generic.IList<global::Vapi.ToolRef>? toolRefs,
             global::Vapi.CreateCustomKnowledgeBaseDTO? knowledgeBase,
             global::Vapi.CustomLLMModelProvider provider,
+            bool? defaultsOmitEnabled,
+            object? extraBody,
             global::Vapi.CustomLLMModelMetadataSendMode? metadataSendMode,
             global::System.Collections.Generic.Dictionary<string, string>? headers,
             bool? wordLevelConfidenceEnabled,
@@ -225,6 +281,8 @@ namespace Vapi
             this.ToolRefs = toolRefs;
             this.KnowledgeBase = knowledgeBase;
             this.Provider = provider;
+            this.DefaultsOmitEnabled = defaultsOmitEnabled;
+            this.ExtraBody = extraBody;
             this.MetadataSendMode = metadataSendMode;
             this.Headers = headers;
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));

@@ -4,9 +4,10 @@
 namespace Vapi
 {
     /// <summary>
-    /// Reasoning effort for claude-haiku-5-5. `none` turns thinking off. `low` to `max`<br/>
-    /// use adaptive thinking at that effort; higher effort can add latency before the<br/>
-    /// model speaks. Unset means `none`. Rejected for every other model.
+    /// Reasoning effort for claude-haiku-5-5 and claude-sonnet-5-5. `none` turns<br/>
+    /// thinking off. `low` to `max` use adaptive thinking at that effort; higher<br/>
+    /// effort can add latency before the model speaks. Unset means `none`.<br/>
+    /// Rejected for every other model.
     /// </summary>
     public enum AnthropicModelReasoningEffort
     {

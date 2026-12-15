@@ -4,7 +4,7 @@
 namespace Vapi
 {
     /// <summary>
-    /// Popular Rime AI voices across mist, mistv2, mistv3, arcana, and coda models. Any valid Rime AI voice ID is accepted, not just these suggestions.
+    ///
     /// </summary>
     public enum RimeAIVoiceVoiceId
     {

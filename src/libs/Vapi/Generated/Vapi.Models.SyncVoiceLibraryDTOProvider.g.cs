@@ -15,6 +15,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        AssemblyAi,
+        /// <summary>
+        ///
+        /// </summary>
         Azure,
         /// <summary>
         ///
@@ -107,6 +111,7 @@ namespace Vapi
             return value switch
             {
                 SyncVoiceLibraryDTOProvider.x11labs => "11labs",
+                SyncVoiceLibraryDTOProvider.AssemblyAi => "assembly-ai",
                 SyncVoiceLibraryDTOProvider.Azure => "azure",
                 SyncVoiceLibraryDTOProvider.Cartesia => "cartesia",
                 SyncVoiceLibraryDTOProvider.CustomVoice => "custom-voice",
@@ -138,6 +143,7 @@ namespace Vapi
             return value switch
             {
                 "11labs" => SyncVoiceLibraryDTOProvider.x11labs,
+                "assembly-ai" => SyncVoiceLibraryDTOProvider.AssemblyAi,
                 "azure" => SyncVoiceLibraryDTOProvider.Azure,
                 "cartesia" => SyncVoiceLibraryDTOProvider.Cartesia,
                 "custom-voice" => SyncVoiceLibraryDTOProvider.CustomVoice,

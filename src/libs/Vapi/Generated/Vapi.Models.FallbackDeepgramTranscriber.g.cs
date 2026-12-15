@@ -19,8 +19,8 @@ namespace Vapi
         /// This is the Deepgram model that will be used. A list of models can be found here: https://developers.deepgram.com/docs/models-languages-overview
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.FallbackDeepgramTranscriberModel?, string>))]
-        public global::Vapi.OneOf<global::Vapi.FallbackDeepgramTranscriberModel?, string>? Model { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.FallbackDeepgramTranscriberModel?, string>))]
+        public global::Vapi.AnyOf<global::Vapi.FallbackDeepgramTranscriberModel?, string>? Model { get; set; }
 
         /// <summary>
         /// This is the language that will be set for the transcription. The list of languages Deepgram supports can be found here: https://developers.deepgram.com/docs/models-languages-overview
@@ -253,7 +253,7 @@ namespace Vapi
 #endif
         public FallbackDeepgramTranscriber(
             global::Vapi.FallbackDeepgramTranscriberProvider provider,
-            global::Vapi.OneOf<global::Vapi.FallbackDeepgramTranscriberModel?, string>? model,
+            global::Vapi.AnyOf<global::Vapi.FallbackDeepgramTranscriberModel?, string>? model,
             global::Vapi.FallbackDeepgramTranscriberLanguage? language,
             bool? smartFormat,
             bool? mipOptOut,

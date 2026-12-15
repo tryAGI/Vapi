@@ -122,7 +122,7 @@ namespace Vapi
         {
             this.CachingEnabled = cachingEnabled;
             this.Provider = provider;
-            this.VoiceId = voiceId;
+            this.VoiceId = voiceId ?? throw new global::System.ArgumentNullException(nameof(voiceId));
             this.Model = model;
             this.Language = language ?? throw new global::System.ArgumentNullException(nameof(language));
             this.Speed = speed;
