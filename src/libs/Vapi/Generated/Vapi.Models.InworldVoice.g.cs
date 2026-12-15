@@ -45,9 +45,9 @@ namespace Vapi
         /// </summary>
         /// <example>Alex</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.InworldVoiceVoiceIdJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.InworldVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.InworldVoiceVoiceId VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.InworldVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// This is the model that will be used.<br/>
@@ -167,7 +167,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public InworldVoice(
-            global::Vapi.InworldVoiceVoiceId voiceId,
+            global::Vapi.AnyOf<global::Vapi.InworldVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.InworldVoiceProvider provider,
             global::Vapi.InworldVoiceModel? model,

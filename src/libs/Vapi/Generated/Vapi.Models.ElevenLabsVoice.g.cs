@@ -28,9 +28,9 @@ namespace Vapi
         /// This is the provider-specific ID that will be used. Ensure the Voice is present in your 11Labs Voice Library.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.ElevenLabsVoiceVoiceId?, string>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.ElevenLabsVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.OneOf<global::Vapi.ElevenLabsVoiceVoiceId?, string> VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.ElevenLabsVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// Defines the stability for voice settings.<br/>
@@ -203,7 +203,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ElevenLabsVoice(
-            global::Vapi.OneOf<global::Vapi.ElevenLabsVoiceVoiceId?, string> voiceId,
+            global::Vapi.AnyOf<global::Vapi.ElevenLabsVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.ElevenLabsVoiceProvider provider,
             double? stability,

@@ -22,6 +22,18 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        AverageGptLiveHandoffLatency,
+        /// <summary>
+        ///
+        /// </summary>
+        AverageGptLiveReasonerStepLatency,
+        /// <summary>
+        ///
+        /// </summary>
+        AverageGptLiveToolLatency,
+        /// <summary>
+        ///
+        /// </summary>
         AverageModelLatency,
         /// <summary>
         ///
@@ -59,6 +71,9 @@ namespace Vapi
             {
                 JSONQueryOnCallTableWithNumberTypeColumnColumn.ArtifactStructuredOutputsOutputID => "artifact.structuredOutputs[OutputID]",
                 JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageEndpointingLatency => "averageEndpointingLatency",
+                JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveHandoffLatency => "averageGptLiveHandoffLatency",
+                JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveReasonerStepLatency => "averageGptLiveReasonerStepLatency",
+                JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveToolLatency => "averageGptLiveToolLatency",
                 JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageModelLatency => "averageModelLatency",
                 JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageTranscriberLatency => "averageTranscriberLatency",
                 JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageTurnLatency => "averageTurnLatency",
@@ -77,6 +92,9 @@ namespace Vapi
             {
                 "artifact.structuredOutputs[OutputID]" => JSONQueryOnCallTableWithNumberTypeColumnColumn.ArtifactStructuredOutputsOutputID,
                 "averageEndpointingLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageEndpointingLatency,
+                "averageGptLiveHandoffLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveHandoffLatency,
+                "averageGptLiveReasonerStepLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveReasonerStepLatency,
+                "averageGptLiveToolLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageGptLiveToolLatency,
                 "averageModelLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageModelLatency,
                 "averageTranscriberLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageTranscriberLatency,
                 "averageTurnLatency" => JSONQueryOnCallTableWithNumberTypeColumnColumn.AverageTurnLatency,

@@ -28,9 +28,9 @@ namespace Vapi
         /// This is the provider-specific ID that will be used.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.SmallestAIVoiceVoiceId?, string>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.SmallestAIVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.OneOf<global::Vapi.SmallestAIVoiceVoiceId?, string> VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.SmallestAIVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// Smallest AI voice model to use. Defaults to 'lightning' when not specified.
@@ -96,7 +96,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public SmallestAIVoice(
-            global::Vapi.OneOf<global::Vapi.SmallestAIVoiceVoiceId?, string> voiceId,
+            global::Vapi.AnyOf<global::Vapi.SmallestAIVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.SmallestAIVoiceProvider provider,
             global::Vapi.SmallestAIVoiceModel? model,

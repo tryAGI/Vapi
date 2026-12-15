@@ -70,6 +70,18 @@ namespace Vapi
         public string? Description { get; set; }
 
         /// <summary>
+        /// Whether repeat callers stick to one version under this allocation. True: callers with a stable identity (phone number or SIP username) always reach the same version. False: every call draws a fresh random selection. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version, so stickiness does not apply.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("repeatCallerStickiness")]
+        public bool? RepeatCallerStickiness { get; set; }
+
+        /// <summary>
+        /// What identifies a repeat caller under this allocation. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("identitySource")]
+        public global::Vapi.TrafficAllocationIdentitySource? IdentitySource { get; set; }
+
+        /// <summary>
         /// The versions this allocation splits calls across, in position order. Empty for follow-latest allocations.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("targets")]
@@ -113,6 +125,12 @@ namespace Vapi
         /// <param name="description">
         /// The note given when this allocation was created, if any.
         /// </param>
+        /// <param name="repeatCallerStickiness">
+        /// Whether repeat callers stick to one version under this allocation. True: callers with a stable identity (phone number or SIP username) always reach the same version. False: every call draws a fresh random selection. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version, so stickiness does not apply.
+        /// </param>
+        /// <param name="identitySource">
+        /// What identifies a repeat caller under this allocation. Always present on explicit allocations. Absent on follow-latest allocations, which send every call to the newest version.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -126,7 +144,9 @@ namespace Vapi
             string? assistantId,
             string? actorId,
             string? actorEmail,
-            string? description)
+            string? description,
+            bool? repeatCallerStickiness,
+            global::Vapi.TrafficAllocationIdentitySource? identitySource)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.OrgId = orgId ?? throw new global::System.ArgumentNullException(nameof(orgId));
@@ -137,6 +157,8 @@ namespace Vapi
             this.ActorId = actorId;
             this.ActorEmail = actorEmail;
             this.Description = description;
+            this.RepeatCallerStickiness = repeatCallerStickiness;
+            this.IdentitySource = identitySource;
             this.Targets = targets ?? throw new global::System.ArgumentNullException(nameof(targets));
         }
 

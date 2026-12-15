@@ -25,11 +25,12 @@ namespace Vapi
         public global::Vapi.FallbackSesameVoiceProvider Provider { get; set; }
 
         /// <summary>
-        /// This is the provider-specific ID that will be used.
+        /// Use a built-in Sesame voice name or a custom voice UUID.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.FallbackSesameVoiceVoiceId?, global::System.Guid?>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.FallbackSesameVoiceVoiceId?, global::System.Guid?> VoiceId { get; set; }
 
         /// <summary>
         /// This is the model that will be used.
@@ -54,7 +55,7 @@ namespace Vapi
         /// Initializes a new instance of the <see cref="FallbackSesameVoice" /> class.
         /// </summary>
         /// <param name="voiceId">
-        /// This is the provider-specific ID that will be used.
+        /// Use a built-in Sesame voice name or a custom voice UUID.
         /// </param>
         /// <param name="cachingEnabled">
         /// This is the flag to toggle voice caching for the assistant.<br/>
@@ -74,7 +75,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public FallbackSesameVoice(
-            string voiceId,
+            global::Vapi.AnyOf<global::Vapi.FallbackSesameVoiceVoiceId?, global::System.Guid?> voiceId,
             bool? cachingEnabled,
             global::Vapi.FallbackSesameVoiceProvider provider,
             global::Vapi.FallbackSesameVoiceModel model,
@@ -82,7 +83,7 @@ namespace Vapi
         {
             this.CachingEnabled = cachingEnabled;
             this.Provider = provider;
-            this.VoiceId = voiceId ?? throw new global::System.ArgumentNullException(nameof(voiceId));
+            this.VoiceId = voiceId;
             this.Model = model;
             this.ChunkPlan = chunkPlan;
         }

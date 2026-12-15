@@ -75,6 +75,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        ProviderFailed,
+        /// <summary>
+        ///
+        /// </summary>
         SessionCreated,
         /// <summary>
         ///
@@ -150,6 +154,7 @@ namespace Vapi
                 AssistantServerMessage.LanguageChanged => "language-changed",
                 AssistantServerMessage.ModelOutput => "model-output",
                 AssistantServerMessage.PhoneCallControl => "phone-call-control",
+                AssistantServerMessage.ProviderFailed => "provider.failed",
                 AssistantServerMessage.SessionCreated => "session.created",
                 AssistantServerMessage.SessionDeleted => "session.deleted",
                 AssistantServerMessage.SessionUpdated => "session.updated",
@@ -188,6 +193,7 @@ namespace Vapi
                 "language-changed" => AssistantServerMessage.LanguageChanged,
                 "model-output" => AssistantServerMessage.ModelOutput,
                 "phone-call-control" => AssistantServerMessage.PhoneCallControl,
+                "provider.failed" => AssistantServerMessage.ProviderFailed,
                 "session.created" => AssistantServerMessage.SessionCreated,
                 "session.deleted" => AssistantServerMessage.SessionDeleted,
                 "session.updated" => AssistantServerMessage.SessionUpdated,

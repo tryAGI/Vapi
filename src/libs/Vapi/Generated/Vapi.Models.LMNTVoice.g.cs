@@ -28,9 +28,9 @@ namespace Vapi
         /// This is the provider-specific ID that will be used.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.LMNTVoiceVoiceId?, string>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.LMNTVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.OneOf<global::Vapi.LMNTVoiceVoiceId?, string> VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.LMNTVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// This is the speed multiplier that will be used.<br/>
@@ -99,7 +99,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public LMNTVoice(
-            global::Vapi.OneOf<global::Vapi.LMNTVoiceVoiceId?, string> voiceId,
+            global::Vapi.AnyOf<global::Vapi.LMNTVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.LMNTVoiceProvider provider,
             double? speed,

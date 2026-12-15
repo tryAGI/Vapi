@@ -25,12 +25,12 @@ namespace Vapi
         public global::Vapi.RimeAIVoiceProvider Provider { get; set; }
 
         /// <summary>
-        /// This is the provider-specific ID that will be used.
+        /// Preset suggestions cover mist, mistv2, mistv3, arcana, and coda. Any valid Rime AI voice ID is accepted. See https://docs.rime.ai/docs/voices for the full catalog.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.RimeAIVoiceVoiceId?, string>))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.RimeAIVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.OneOf<global::Vapi.RimeAIVoiceVoiceId?, string> VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.RimeAIVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// This is the model that will be used. Defaults to 'arcana' when not specified.<br/>
@@ -112,7 +112,7 @@ namespace Vapi
         /// Initializes a new instance of the <see cref="RimeAIVoice" /> class.
         /// </summary>
         /// <param name="voiceId">
-        /// This is the provider-specific ID that will be used.
+        /// Preset suggestions cover mist, mistv2, mistv3, arcana, and coda. Any valid Rime AI voice ID is accepted. See https://docs.rime.ai/docs/voices for the full catalog.
         /// </param>
         /// <param name="cachingEnabled">
         /// This is the flag to toggle voice caching for the assistant.<br/>
@@ -160,7 +160,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public RimeAIVoice(
-            global::Vapi.OneOf<global::Vapi.RimeAIVoiceVoiceId?, string> voiceId,
+            global::Vapi.AnyOf<global::Vapi.RimeAIVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.RimeAIVoiceProvider provider,
             global::Vapi.RimeAIVoiceModel? model,

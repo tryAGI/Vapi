@@ -45,9 +45,9 @@ namespace Vapi
         /// </summary>
         /// <example>Alex</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("voiceId")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.FallbackInworldVoiceVoiceIdJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vapi.JsonConverters.AnyOfJsonConverter<global::Vapi.FallbackInworldVoiceVoiceId?, string>))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Vapi.FallbackInworldVoiceVoiceId VoiceId { get; set; }
+        public required global::Vapi.AnyOf<global::Vapi.FallbackInworldVoiceVoiceId?, string> VoiceId { get; set; }
 
         /// <summary>
         /// This is the model that will be used.<br/>
@@ -158,7 +158,7 @@ namespace Vapi
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public FallbackInworldVoice(
-            global::Vapi.FallbackInworldVoiceVoiceId voiceId,
+            global::Vapi.AnyOf<global::Vapi.FallbackInworldVoiceVoiceId?, string> voiceId,
             bool? cachingEnabled,
             global::Vapi.FallbackInworldVoiceProvider provider,
             global::Vapi.FallbackInworldVoiceModel? model,

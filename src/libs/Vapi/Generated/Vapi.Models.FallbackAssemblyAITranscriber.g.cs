@@ -25,6 +25,27 @@ namespace Vapi
         public global::Vapi.FallbackAssemblyAITranscriberLanguage? Language { get; set; }
 
         /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("realtimeUrl")]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? RealtimeUrl { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("wordBoost")]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public global::System.Collections.Generic.IList<string>? WordBoost { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("endUtteranceSilenceThreshold")]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public double? EndUtteranceSilenceThreshold { get; set; }
+
+        /// <summary>
         /// Transcripts below this confidence threshold will be discarded.<br/>
         /// Defaults to 0.4 for legacy streaming models. Universal Pro models do not<br/>
         /// filter by confidence unless this field is explicitly set.<br/>
@@ -96,7 +117,7 @@ namespace Vapi
         public bool? VadAssistedEndpointingEnabled { get; set; }
 
         /// <summary>
-        /// This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.<br/>
         /// @default 'balanced'
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
@@ -104,13 +125,13 @@ namespace Vapi
         public global::Vapi.FallbackAssemblyAITranscriberMode? Mode { get; set; }
 
         /// <summary>
-        /// This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+        /// This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
         public string? Prompt { get; set; }
 
         /// <summary>
-        /// This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+        /// This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("agentContext")]
         public string? AgentContext { get; set; }
@@ -118,7 +139,7 @@ namespace Vapi
         /// <summary>
         /// When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.<br/>
         /// `agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).<br/>
-        /// Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// Only applies to the Universal Pro and AssemblyAI STT 3.7 models.<br/>
         /// @default false<br/>
         /// Default Value: false
         /// </summary>
@@ -126,7 +147,7 @@ namespace Vapi
         public bool? AgentContextAutoUpdateEnabled { get; set; }
 
         /// <summary>
-        /// These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.<br/>
         /// `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("languageCodes")]
@@ -134,8 +155,8 @@ namespace Vapi
 
         /// <summary>
         /// This is the speech model used for the streaming session.<br/>
-        /// Keyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.<br/>
-        /// universal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.<br/>
+        /// Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.<br/>
+        /// assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.<br/>
         /// @default 'universal-streaming-english'
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("speechModel")]
@@ -143,30 +164,12 @@ namespace Vapi
         public global::Vapi.FallbackAssemblyAITranscriberSpeechModel? SpeechModel { get; set; }
 
         /// <summary>
-        /// The WebSocket URL that the transcriber connects to.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("realtimeUrl")]
-        public string? RealtimeUrl { get; set; }
-
-        /// <summary>
-        /// Add up to 2500 characters of custom vocabulary.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("wordBoost")]
-        public global::System.Collections.Generic.IList<string>? WordBoost { get; set; }
-
-        /// <summary>
         /// Keyterms prompting improves recognition accuracy for specific words and phrases.<br/>
         /// Can include up to 100 keyterms, each up to 50 characters.<br/>
-        /// Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).
+        /// Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("keytermsPrompt")]
         public global::System.Collections.Generic.IList<string>? KeytermsPrompt { get; set; }
-
-        /// <summary>
-        /// The duration of the end utterance silence threshold in milliseconds.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("endUtteranceSilenceThreshold")]
-        public double? EndUtteranceSilenceThreshold { get; set; }
 
         /// <summary>
         /// Disable partial transcripts.<br/>
@@ -230,45 +233,36 @@ namespace Vapi
         /// Example: true
         /// </param>
         /// <param name="mode">
-        /// This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.<br/>
         /// @default 'balanced'
         /// </param>
         /// <param name="prompt">
-        /// This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+        /// This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
         /// </param>
         /// <param name="agentContext">
-        /// This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.
+        /// This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
         /// </param>
         /// <param name="agentContextAutoUpdateEnabled">
         /// When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.<br/>
         /// `agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).<br/>
-        /// Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// Only applies to the Universal Pro and AssemblyAI STT 3.7 models.<br/>
         /// @default false<br/>
         /// Default Value: false
         /// </param>
         /// <param name="languageCodes">
-        /// These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.<br/>
+        /// These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.<br/>
         /// `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.
         /// </param>
         /// <param name="speechModel">
         /// This is the speech model used for the streaming session.<br/>
-        /// Keyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.<br/>
-        /// universal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.<br/>
+        /// Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.<br/>
+        /// assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.<br/>
         /// @default 'universal-streaming-english'
-        /// </param>
-        /// <param name="realtimeUrl">
-        /// The WebSocket URL that the transcriber connects to.
-        /// </param>
-        /// <param name="wordBoost">
-        /// Add up to 2500 characters of custom vocabulary.
         /// </param>
         /// <param name="keytermsPrompt">
         /// Keyterms prompting improves recognition accuracy for specific words and phrases.<br/>
         /// Can include up to 100 keyterms, each up to 50 characters.<br/>
-        /// Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).
-        /// </param>
-        /// <param name="endUtteranceSilenceThreshold">
-        /// The duration of the end utterance silence threshold in milliseconds.
+        /// Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.
         /// </param>
         /// <param name="disablePartialTranscripts">
         /// Disable partial transcripts.<br/>
@@ -292,10 +286,7 @@ namespace Vapi
             bool? agentContextAutoUpdateEnabled,
             global::System.Collections.Generic.IList<global::Vapi.FallbackAssemblyAITranscriberLanguageCode>? languageCodes,
             global::Vapi.FallbackAssemblyAITranscriberSpeechModel? speechModel,
-            string? realtimeUrl,
-            global::System.Collections.Generic.IList<string>? wordBoost,
             global::System.Collections.Generic.IList<string>? keytermsPrompt,
-            double? endUtteranceSilenceThreshold,
             bool? disablePartialTranscripts)
         {
             this.Provider = provider;
@@ -312,10 +303,7 @@ namespace Vapi
             this.AgentContextAutoUpdateEnabled = agentContextAutoUpdateEnabled;
             this.LanguageCodes = languageCodes;
             this.SpeechModel = speechModel;
-            this.RealtimeUrl = realtimeUrl;
-            this.WordBoost = wordBoost;
             this.KeytermsPrompt = keytermsPrompt;
-            this.EndUtteranceSilenceThreshold = endUtteranceSilenceThreshold;
             this.DisablePartialTranscripts = disablePartialTranscripts;
         }
 

@@ -4,9 +4,9 @@
 namespace Vapi
 {
     /// <summary>
-    /// This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.<br/>
-    /// speech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
-    /// speech-02-turbo is designed for real-time applications with low latency.<br/>
+    /// This is the model that will be used.<br/>
+    /// The -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.<br/>
+    /// The -turbo models are designed for real-time applications with low latency.<br/>
     /// @default "speech-02-turbo"<br/>
     /// Default Value: speech-02-turbo<br/>
     /// Example: speech-02-turbo
@@ -25,6 +25,22 @@ namespace Vapi
         ///
         /// </summary>
         Speech25TurboPreview,
+        /// <summary>
+        ///
+        /// </summary>
+        Speech26Hd,
+        /// <summary>
+        ///
+        /// </summary>
+        Speech26Turbo,
+        /// <summary>
+        ///
+        /// </summary>
+        Speech28Hd,
+        /// <summary>
+        ///
+        /// </summary>
+        Speech28Turbo,
     }
 
     /// <summary>
@@ -42,6 +58,10 @@ namespace Vapi
                 FallbackMinimaxVoiceModel.Speech02Hd => "speech-02-hd",
                 FallbackMinimaxVoiceModel.Speech02Turbo => "speech-02-turbo",
                 FallbackMinimaxVoiceModel.Speech25TurboPreview => "speech-2.5-turbo-preview",
+                FallbackMinimaxVoiceModel.Speech26Hd => "speech-2.6-hd",
+                FallbackMinimaxVoiceModel.Speech26Turbo => "speech-2.6-turbo",
+                FallbackMinimaxVoiceModel.Speech28Hd => "speech-2.8-hd",
+                FallbackMinimaxVoiceModel.Speech28Turbo => "speech-2.8-turbo",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -55,6 +75,10 @@ namespace Vapi
                 "speech-02-hd" => FallbackMinimaxVoiceModel.Speech02Hd,
                 "speech-02-turbo" => FallbackMinimaxVoiceModel.Speech02Turbo,
                 "speech-2.5-turbo-preview" => FallbackMinimaxVoiceModel.Speech25TurboPreview,
+                "speech-2.6-hd" => FallbackMinimaxVoiceModel.Speech26Hd,
+                "speech-2.6-turbo" => FallbackMinimaxVoiceModel.Speech26Turbo,
+                "speech-2.8-hd" => FallbackMinimaxVoiceModel.Speech28Hd,
+                "speech-2.8-turbo" => FallbackMinimaxVoiceModel.Speech28Turbo,
                 _ => null,
             };
         }

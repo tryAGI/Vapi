@@ -8,14 +8,46 @@ namespace Vapi
     /// @default fixed<br/>
     /// Example: fixed
     /// </summary>
-    public sealed partial class BackoffPlanType
+    public enum BackoffPlanType
     {
-
         /// <summary>
-        /// Additional properties that are not explicitly defined in the schema
+        ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonExtensionData]
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+        Exponential,
+        /// <summary>
+        ///
+        /// </summary>
+        Fixed,
+    }
 
+    /// <summary>
+    /// Enum extensions to do fast conversions without the reflection.
+    /// </summary>
+    public static class BackoffPlanTypeExtensions
+    {
+        /// <summary>
+        /// Converts an enum to a string.
+        /// </summary>
+        public static string ToValueString(this BackoffPlanType value)
+        {
+            return value switch
+            {
+                BackoffPlanType.Exponential => "exponential",
+                BackoffPlanType.Fixed => "fixed",
+                _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
+            };
+        }
+        /// <summary>
+        /// Converts an string to a enum.
+        /// </summary>
+        public static BackoffPlanType? ToEnum(string value)
+        {
+            return value switch
+            {
+                "exponential" => BackoffPlanType.Exponential,
+                "fixed" => BackoffPlanType.Fixed,
+                _ => null,
+            };
+        }
     }
 }

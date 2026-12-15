@@ -80,6 +80,10 @@ namespace Vapi
         ///
         /// </summary>
         Gemini38Flash,
+        /// <summary>
+        ///
+        /// </summary>
+        Gemini4Live,
     }
 
     /// <summary>
@@ -112,6 +116,7 @@ namespace Vapi
                 GoogleModelModel.Gemini31FlashLite => "gemini-3.1-flash-lite",
                 GoogleModelModel.Gemini35Flash => "gemini-3.5-flash",
                 GoogleModelModel.Gemini38Flash => "gemini-3.8-flash",
+                GoogleModelModel.Gemini4Live => "gemini-4-live",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -140,6 +145,7 @@ namespace Vapi
                 "gemini-3.1-flash-lite" => GoogleModelModel.Gemini31FlashLite,
                 "gemini-3.5-flash" => GoogleModelModel.Gemini35Flash,
                 "gemini-3.8-flash" => GoogleModelModel.Gemini38Flash,
+                "gemini-4-live" => GoogleModelModel.Gemini4Live,
                 _ => null,
             };
         }
