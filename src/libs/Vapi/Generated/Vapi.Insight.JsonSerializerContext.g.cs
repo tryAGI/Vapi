@@ -339,6 +339,9 @@ namespace Vapi
             #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Vapi.JsonConverters.OneOfJsonConverter<string, double?>());
             #pragma warning restore CS0618
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
+            options.Converters.Add(new global::Vapi.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
+            #pragma warning restore CS0618
             options.Converters.Add(new global::Vapi.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }

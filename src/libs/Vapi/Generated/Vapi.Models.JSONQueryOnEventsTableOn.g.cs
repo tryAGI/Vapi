@@ -92,6 +92,10 @@ namespace Vapi
         /// <summary>
         ///
         /// </summary>
+        AssistantModelResponseIncomplete,
+        /// <summary>
+        ///
+        /// </summary>
         AssistantModelResponseSucceeded,
         /// <summary>
         ///
@@ -459,6 +463,7 @@ namespace Vapi
                 JSONQueryOnEventsTableOn.AssistantModelRequestSucceeded => "assistant.model.requestSucceeded",
                 JSONQueryOnEventsTableOn.AssistantModelResponseEmpty => "assistant.model.responseEmpty",
                 JSONQueryOnEventsTableOn.AssistantModelResponseFailed => "assistant.model.responseFailed",
+                JSONQueryOnEventsTableOn.AssistantModelResponseIncomplete => "assistant.model.responseIncomplete",
                 JSONQueryOnEventsTableOn.AssistantModelResponseSucceeded => "assistant.model.responseSucceeded",
                 JSONQueryOnEventsTableOn.AssistantModelTokenReceived => "assistant.model.tokenReceived",
                 JSONQueryOnEventsTableOn.AssistantModelToolCallsReceived => "assistant.model.toolCallsReceived",
@@ -573,6 +578,7 @@ namespace Vapi
                 "assistant.model.requestSucceeded" => JSONQueryOnEventsTableOn.AssistantModelRequestSucceeded,
                 "assistant.model.responseEmpty" => JSONQueryOnEventsTableOn.AssistantModelResponseEmpty,
                 "assistant.model.responseFailed" => JSONQueryOnEventsTableOn.AssistantModelResponseFailed,
+                "assistant.model.responseIncomplete" => JSONQueryOnEventsTableOn.AssistantModelResponseIncomplete,
                 "assistant.model.responseSucceeded" => JSONQueryOnEventsTableOn.AssistantModelResponseSucceeded,
                 "assistant.model.tokenReceived" => JSONQueryOnEventsTableOn.AssistantModelTokenReceived,
                 "assistant.model.toolCallsReceived" => JSONQueryOnEventsTableOn.AssistantModelToolCallsReceived,

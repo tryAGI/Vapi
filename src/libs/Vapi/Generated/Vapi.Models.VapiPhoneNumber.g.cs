@@ -33,6 +33,12 @@ namespace Vapi
         public global::Vapi.VapiPhoneNumberProvider Provider { get; set; }
 
         /// <summary>
+        /// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("numberDesiredAreaCode")]
+        public string? NumberDesiredAreaCode { get; set; }
+
+        /// <summary>
         /// This is the unique identifier for the phone number.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -111,12 +117,6 @@ namespace Vapi
         public global::Vapi.Server? Server { get; set; }
 
         /// <summary>
-        /// This is the area code of the phone number to purchase.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("numberDesiredAreaCode")]
-        public string? NumberDesiredAreaCode { get; set; }
-
-        /// <summary>
         /// This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.<br/>
         /// This is case-insensitive.
         /// </summary>
@@ -164,6 +164,9 @@ namespace Vapi
         /// <param name="provider">
         /// This is to create free SIP phone numbers on Vapi.
         /// </param>
+        /// <param name="numberDesiredAreaCode">
+        /// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
+        /// </param>
         /// <param name="status">
         /// This is the status of the phone number.
         /// </param>
@@ -192,9 +195,6 @@ namespace Vapi
         /// 2. phoneNumber.server<br/>
         /// 3. org.server
         /// </param>
-        /// <param name="numberDesiredAreaCode">
-        /// This is the area code of the phone number to purchase.
-        /// </param>
         /// <param name="sipUri">
         /// This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.<br/>
         /// This is case-insensitive.
@@ -214,6 +214,7 @@ namespace Vapi
             global::Vapi.OneOf<global::Vapi.TransferDestinationNumber, global::Vapi.TransferDestinationSip>? fallbackDestination,
             global::System.Collections.Generic.IList<global::Vapi.OneOf<global::Vapi.PhoneNumberHookCallRinging, global::Vapi.PhoneNumberHookCallEnding>>? hooks,
             global::Vapi.VapiPhoneNumberProvider provider,
+            string? numberDesiredAreaCode,
             global::Vapi.VapiPhoneNumberStatus? status,
             string? number,
             string? name,
@@ -221,13 +222,13 @@ namespace Vapi
             string? workflowId,
             string? squadId,
             global::Vapi.Server? server,
-            string? numberDesiredAreaCode,
             string? sipUri,
             global::Vapi.SipAuthentication? authentication)
         {
             this.FallbackDestination = fallbackDestination;
             this.Hooks = hooks;
             this.Provider = provider;
+            this.NumberDesiredAreaCode = numberDesiredAreaCode;
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.OrgId = orgId ?? throw new global::System.ArgumentNullException(nameof(orgId));
             this.CreatedAt = createdAt;
@@ -239,7 +240,6 @@ namespace Vapi
             this.WorkflowId = workflowId;
             this.SquadId = squadId;
             this.Server = server;
-            this.NumberDesiredAreaCode = numberDesiredAreaCode;
             this.SipUri = sipUri;
             this.Authentication = authentication;
         }
