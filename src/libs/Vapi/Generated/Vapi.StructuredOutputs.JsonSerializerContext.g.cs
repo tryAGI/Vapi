@@ -225,6 +225,9 @@ namespace Vapi
             #pragma warning disable CS0618 // Converter references a deprecated API model.
             options.Converters.Add(new global::Vapi.JsonConverters.OneOfJsonConverter<string, double?>());
             #pragma warning restore CS0618
+            #pragma warning disable CS0618 // Converter references a deprecated API model.
+            options.Converters.Add(new global::Vapi.JsonConverters.OneOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
+            #pragma warning restore CS0618
             options.Converters.Add(new global::Vapi.JsonConverters.OneOfJsonConverter<global::Vapi.AllOf<global::Vapi.StructuredOutputRunPreviewResponse, object>?, global::Vapi.StructuredOutputRerunResponse>());
             options.Converters.Add(new global::Vapi.JsonConverters.AllOfJsonConverter<global::Vapi.StructuredOutputRunPreviewResponse, object>());
             options.Converters.Add(new global::Vapi.JsonConverters.UnixTimestampJsonConverter());

@@ -1,0 +1,15 @@
+{
+  "Examples": [
+    {
+      "Order": 1,
+      "Title": "Create Assistant",
+      "Slug": "assistantcontroller-create",
+      "Description": "Generated from OpenAPI examples.",
+      "Language": "csharp",
+      "Code": "using var client = new VapiClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::Vapi.CreateAssistantDTO\u003E(\n    @\u0022{\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Support (Copy)\u0022\u0022,\n  \u0022\u0022duplicateFromId\u0022\u0022: \u0022\u002211111111-1111-4111-8111-111111111111\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Assistants.AssistantControllerCreateAsync(\n    request: request\n);",
+      "Format": "sdk",
+      "OperationId": "AssistantController_create",
+      "Setup": "This example assumes \u0060using Vapi;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    }
+  ]
+}

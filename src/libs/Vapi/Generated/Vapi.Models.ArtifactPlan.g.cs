@@ -188,6 +188,19 @@ namespace Vapi
         public string? LoggingPath { get; set; }
 
         /// <summary>
+        /// This is the folder where the end-of-call report (`&lt;callId&gt;.json`) will be uploaded. This is only used if you have provided storage credentials on the Provider Credentials page in the Dashboard.<br/>
+        /// If credential.s3PathPrefix, credential.bucketPlan.path or (for `aws` role credentials) credential.bucketPlan.pathPrefix is set, this will append to it.<br/>
+        /// Usage:<br/>
+        /// - If you want to group reports per call, set this per call in `assistantOverrides.artifactPlan.callReportPath`. Example: `vapi/call/my-customer`.<br/>
+        /// - If you want to build the folder from call data, use Liquid variables from `assistantOverrides.variableValues`, `customer`, `phoneNumber` or `transport`. Example: `vapi/call/{{customerId}}` with `variableValues: { "customerId": "c-123" }` uploads to `vapi/call/c-123/&lt;callId&gt;.json`.<br/>
+        /// If a variable is missing or renders empty, or the folder has a `.` or `..` segment or Liquid syntax coming from a variable's value, the report is uploaded to `vapi/call` instead. Time variables such as `{{date}}` render when the report is uploaded, which can happen more than once per call. With zero data retention, a later upload can use the assistant's folder or `vapi/call`.<br/>
+        /// For squads, the first member's `artifactPlan` and the call's `assistantOverrides` are used.<br/>
+        /// @default 'vapi/call'
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("callReportPath")]
+        public string? CallReportPath { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -310,6 +323,16 @@ namespace Vapi
         /// - If you want to upload the call logs to the root of the bucket, set this to `/`.<br/>
         /// @default '/'
         /// </param>
+        /// <param name="callReportPath">
+        /// This is the folder where the end-of-call report (`&lt;callId&gt;.json`) will be uploaded. This is only used if you have provided storage credentials on the Provider Credentials page in the Dashboard.<br/>
+        /// If credential.s3PathPrefix, credential.bucketPlan.path or (for `aws` role credentials) credential.bucketPlan.pathPrefix is set, this will append to it.<br/>
+        /// Usage:<br/>
+        /// - If you want to group reports per call, set this per call in `assistantOverrides.artifactPlan.callReportPath`. Example: `vapi/call/my-customer`.<br/>
+        /// - If you want to build the folder from call data, use Liquid variables from `assistantOverrides.variableValues`, `customer`, `phoneNumber` or `transport`. Example: `vapi/call/{{customerId}}` with `variableValues: { "customerId": "c-123" }` uploads to `vapi/call/c-123/&lt;callId&gt;.json`.<br/>
+        /// If a variable is missing or renders empty, or the folder has a `.` or `..` segment or Liquid syntax coming from a variable's value, the report is uploaded to `vapi/call` instead. Time variables such as `{{date}}` render when the report is uploaded, which can happen more than once per call. With zero data retention, a later upload can use the assistant's folder or `vapi/call`.<br/>
+        /// For squads, the first member's `artifactPlan` and the call's `assistantOverrides` are used.<br/>
+        /// @default 'vapi/call'
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -331,7 +354,8 @@ namespace Vapi
             global::System.Collections.Generic.IList<global::Vapi.CreateStructuredOutputDTO>? structuredOutputs,
             global::System.Collections.Generic.IList<string>? scorecardIds,
             global::System.Collections.Generic.IList<global::Vapi.CreateScorecardDTO>? scorecards,
-            string? loggingPath)
+            string? loggingPath,
+            string? callReportPath)
         {
             this.RecordingEnabled = recordingEnabled;
             this.RecordingFormat = recordingFormat;
@@ -351,6 +375,7 @@ namespace Vapi
             this.ScorecardIds = scorecardIds;
             this.Scorecards = scorecards;
             this.LoggingPath = loggingPath;
+            this.CallReportPath = callReportPath;
         }
 
         /// <summary>
